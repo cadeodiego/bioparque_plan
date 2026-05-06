@@ -1,0 +1,3169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>/PLAN para o Bioparque — Estruturação estratégica · v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+  :root {
+    /* === Superfícies === */
+    --bg-dark:        #0B0E0C;
+    --bg-dark-2:      #11150F;
+    --bg-paper:       #F4F1EA;
+    --bg-paper-2:     #EAE5D8;
+    --bg-paper-3:     #FBF8F1;
+
+    /* === Texto === */
+    --text-on-dark:        #F2EFE6;
+    --text-on-dark-strong: #FFFFFF;
+    --text-on-dark-muted:  #8B948A;
+    --text-on-dark-faint:  #4A524A;
+    --text-on-paper:        #14160F;
+    --text-on-paper-strong: #000000;
+    --text-on-paper-muted:  #5A5F52;
+    --text-on-paper-faint:  #9A9D8F;
+
+    /* === Acentos === */
+    --accent:        #6B8E6F;
+    --accent-soft:   rgba(107,142,111,.14);
+    --accent-natural:#2F6B3C;
+    --accent-natural-soft: rgba(47,107,60,.10);
+    --accent-revenue:#B2873A;
+    --accent-revenue-soft: rgba(178,135,58,.12);
+    --accent-warning:#B23A3A;
+    --accent-warning-soft: rgba(178,58,58,.10);
+    --accent-people: #4A6680;
+    --accent-people-soft: rgba(74,102,128,.10);
+    --accent-action: #C7E04F;
+    --accent-action-soft: rgba(199,224,79,.18);
+
+    /* Estrutura */
+    --border-dark:    rgba(242,239,230,.08);
+    --border-dark-2:  rgba(242,239,230,.16);
+    --border-paper:   rgba(20,22,15,.10);
+    --border-paper-2: rgba(20,22,15,.20);
+
+    /* Fontes */
+    --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+    --font-mono:  'JetBrains Mono', ui-monospace, monospace;
+
+    /* Espaço */
+    --s-1:4px;  --s-2:8px;  --s-3:16px;  --s-4:24px;
+    --s-5:32px; --s-6:48px; --s-7:64px;  --s-8:96px;  --s-9:128px;
+  }
+
+  * { box-sizing: border-box; margin:0; padding:0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg-paper);
+    color: var(--text-on-paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--accent); color: var(--text-on-dark-strong); }
+
+  /* === SLIDE BASE === */
+  .slide {
+    min-height: 100vh;
+    padding: var(--s-7) 0;
+    position: relative;
+    overflow: hidden;
+    --accent-current: var(--accent);
+  }
+  .slide.dark {
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+  }
+  .slide.light {
+    background: var(--bg-paper);
+    color: var(--text-on-paper);
+  }
+  .container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 var(--s-6);
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Slide top meta — counter + tema (consistente) */
+  .slide-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: var(--s-7);
+    font: 500 11px/1 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.16em;
+  }
+  .slide.dark .slide-meta { color: var(--text-on-dark-faint); }
+  .slide.light .slide-meta { color: var(--text-on-paper-faint); }
+  .slide-counter strong { color: var(--accent-current); font-weight: 500; }
+
+  /* Section label (eyebrow) */
+  .section-label {
+    font: 500 11px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.22em;
+    display: inline-flex; align-items: center; gap: var(--s-3);
+    margin-bottom: var(--s-5);
+    color: var(--accent-current);
+  }
+  .section-label::before {
+    content: ''; width: 28px; height: 1px; background: currentColor;
+  }
+  .slide.dark .section-label { color: var(--accent); }
+
+  /* Action headline (H2) */
+  .action-headline {
+    font: 600 clamp(36px, 4.2vw, 56px)/1.08 var(--font-sans);
+    letter-spacing: -0.025em;
+    max-width: 22ch;
+    text-wrap: balance;
+    margin-bottom: var(--s-5);
+  }
+  .slide.dark .action-headline { color: var(--text-on-dark-strong); }
+  .slide.light .action-headline { color: var(--text-on-paper-strong); }
+  .action-headline em {
+    font-family: var(--font-serif);
+    font-style: italic; font-weight: 400;
+    font-size: 1.14em; letter-spacing: -0.005em;
+    color: var(--accent-current);
+    line-height: 0.95;
+  }
+
+  .lead {
+    font: 400 clamp(16px, 1.2vw, 19px)/1.55 var(--font-sans);
+    max-width: 64ch;
+    margin-bottom: var(--s-7);
+  }
+  .slide.dark .lead { color: rgba(242,239,230,0.72); }
+  .slide.light .lead { color: var(--text-on-paper-muted); }
+
+  /* === HERO (slide 01) — herda do hero.html === */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: var(--s-6) 0 var(--s-5);
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, var(--border-dark) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border-dark) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: radial-gradient(ellipse at 50% 35%, #000 30%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 30%, transparent 78%);
+    opacity: 0.55; pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute; left:0; right:0; bottom:0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent);
+    opacity: 0.45;
+  }
+  .hero-rule {
+    position: absolute; top: var(--s-7); bottom: var(--s-7); left: var(--s-6);
+    width: 1px; background: var(--border-dark-2); z-index: 1;
+  }
+  .hero-top { position: relative; z-index: 2; }
+  .hero-top-inner {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--s-6);
+  }
+  .hero-presented { display: flex; align-items: center; gap: var(--s-3); }
+  .hero-presented-label {
+    font: 500 10px/1.4 var(--font-sans);
+    text-transform: uppercase; letter-spacing: 0.22em;
+    color: var(--text-on-dark-muted);
+  }
+  .wordmark {
+    font: 800 20px/1 var(--font-sans);
+    letter-spacing: -0.03em; color: var(--text-on-dark);
+  }
+  .hero-meta {
+    font: 500 11px/1.6 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--text-on-dark-muted);
+    text-align: right;
+  }
+  .hero-center {
+    position: relative; z-index: 2;
+    display: flex; align-items: center;
+    padding: var(--s-7) 0;
+  }
+  .hero-eyebrow {
+    font: 500 12px/1.4 var(--font-sans);
+    text-transform: uppercase; letter-spacing: 0.24em;
+    color: var(--accent);
+    display: inline-flex; align-items: center; gap: var(--s-3);
+    margin-bottom: var(--s-5);
+  }
+  .hero-eyebrow::before { content:''; width:28px; height:1px; background: var(--accent); }
+  .hero-client-wrap {
+    position: relative;
+    margin-bottom: var(--s-4);
+    line-height: 0.88;
+  }
+  .hero-client {
+    font: 800 clamp(72px, 14vw, 200px)/0.88 var(--font-sans);
+    letter-spacing: -0.045em;
+    color: var(--text-on-dark-strong);
+    white-space: nowrap;
+    position: relative; z-index: 2;
+    display: block;
+  }
+  .hero-client-ghost {
+    position: absolute; top: 14px; left: 18px;
+    font: 800 clamp(72px, 14vw, 200px)/0.88 var(--font-sans);
+    letter-spacing: -0.045em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(242,239,230,0.22);
+    white-space: nowrap;
+    z-index: 1; pointer-events: none; user-select: none;
+  }
+  .hero-location {
+    font: 500 13px/1.4 var(--font-sans);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--text-on-dark-muted);
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    padding: var(--s-2) 0;
+    margin-top: var(--s-4); margin-bottom: var(--s-8);
+    border-bottom: 1px solid var(--border-dark);
+    text-decoration: none;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .hero-location:hover { color: var(--text-on-dark); border-color: var(--accent); }
+  .hero-location svg { width: 14px; height: 14px; opacity: .7; }
+  .hero-title {
+    font: 500 clamp(28px, 3.4vw, 44px)/1.18 var(--font-sans);
+    letter-spacing: -0.015em;
+    color: var(--text-on-dark);
+    max-width: 1080px; text-wrap: balance;
+    margin-bottom: var(--s-5);
+  }
+  .hero-title em {
+    font-family: var(--font-serif);
+    font-style: italic; font-weight: 400;
+    font-size: 1.18em;
+    color: var(--text-on-dark-strong);
+    letter-spacing: -0.005em; line-height: 0.95;
+  }
+  .hero-sub {
+    font: 400 clamp(16px, 1.25vw, 19px)/1.55 var(--font-sans);
+    color: rgba(242,239,230,0.72);
+    max-width: 760px;
+  }
+  .hero-sub::before {
+    content: ''; display: block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+    margin-bottom: var(--s-4);
+    opacity: .9;
+  }
+  .hero-bottom { position: relative; z-index: 2; }
+  .hero-bottom-inner {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: var(--s-6); align-items: end;
+  }
+  .footer-left, .footer-center, .footer-right {
+    font: 500 10px/1.6 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-dark-muted);
+    opacity: 0.7;
+  }
+  .footer-left { text-align: left; }
+  .footer-center { text-align: center; }
+  .footer-right { text-align: right; }
+
+  /* === SLIDE 02 STAKES === */
+  .stakes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-6);
+    margin-top: var(--s-7);
+  }
+  .stake {
+    border-top: 1px solid var(--border-paper-2);
+    padding-top: var(--s-5);
+    position: relative;
+  }
+  .stake-icon {
+    position: absolute; top: var(--s-5); right: 0;
+    width: 22px; height: 22px;
+    color: var(--text-on-paper-faint);
+    opacity: 0.5;
+  }
+  .stake-index {
+    font: 500 10px/1 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-paper-faint);
+    margin-bottom: var(--s-3);
+  }
+  .stake-label {
+    font: 500 13px/1.4 var(--font-sans);
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-on-paper-muted);
+    margin-bottom: var(--s-3);
+  }
+  .stake-number {
+    font: 600 clamp(44px, 5vw, 68px)/0.95 var(--font-sans);
+    letter-spacing: -0.03em;
+    color: var(--text-on-paper-strong);
+    margin-bottom: var(--s-1);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .stake-number-suffix {
+    font-size: 0.5em; font-weight: 500;
+    color: var(--text-on-paper-muted);
+    margin-left: 0.15em;
+  }
+  .stake-unit {
+    font: 500 11px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-paper-muted);
+    margin-bottom: var(--s-4);
+  }
+  .stake-desc {
+    font: 400 14px/1.6 var(--font-sans);
+    color: var(--text-on-paper-muted);
+    max-width: 32ch;
+  }
+
+  /* === SLIDE 03 RISK === */
+  .risk-content { padding: var(--s-7) 0; position: relative; }
+  .pull-quote-rule {
+    width: 4px; height: 80%;
+    background: var(--accent-warning);
+    position: absolute; left: 0; top: 10%;
+  }
+  .risk-watermark {
+    position: absolute;
+    top: 50%; right: var(--s-6);
+    transform: translateY(-50%);
+    font: 400 italic 280px/1 var(--font-serif);
+    color: rgba(242,239,230,0.04);
+    pointer-events: none; user-select: none;
+    z-index: 1;
+  }
+  .risk-quote-block { padding-left: var(--s-6); position: relative; z-index: 2; }
+  .pull-quote-mark {
+    width: 32px; height: 1px;
+    background: var(--accent-warning);
+    margin-bottom: var(--s-5);
+  }
+  .pull-quote {
+    font: 400 italic clamp(32px, 3.6vw, 56px)/1.18 var(--font-serif);
+    letter-spacing: -0.01em;
+    color: var(--text-on-dark-strong);
+    max-width: 22ch; text-wrap: balance;
+    margin-bottom: var(--s-6);
+  }
+  .pull-quote-context {
+    font: 400 clamp(18px, 1.5vw, 22px)/1.55 var(--font-sans);
+    color: rgba(242,239,230,0.7);
+    max-width: 50ch;
+    margin-bottom: var(--s-6);
+  }
+  .pull-quote-attr {
+    font: 500 12px/1.5 var(--font-mono);
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--text-on-dark-muted);
+  }
+  .pull-quote-attr strong { color: var(--accent-warning); font-weight: 500; }
+
+  /* === SLIDE 04 CONTEXT === */
+  .context-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--s-8);
+    align-items: start;
+    margin-top: var(--s-7);
+  }
+  .context-visual-stack {
+    display: flex; flex-direction: column;
+    gap: var(--s-4);
+    align-items: stretch;
+  }
+  .stat-ring {
+    width: 100%; aspect-ratio: 1;
+    position: relative;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .stat-ring svg { width: 100%; height: 100%; }
+  .stat-ring-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .stat-ring-num {
+    font: 500 56px/1 var(--font-mono);
+    letter-spacing: -0.02em;
+    color: var(--accent-natural);
+    margin-bottom: var(--s-2);
+  }
+  .stat-ring-label {
+    font: 500 10px/1.5 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--text-on-paper-muted);
+    max-width: 24ch;
+  }
+  .context-indicators {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: var(--s-5);
+  }
+  .context-card {
+    border-top: 1px solid var(--border-paper-2);
+    padding-top: var(--s-4);
+  }
+  .context-card-title {
+    font: 600 16px/1.3 var(--font-sans);
+    color: var(--text-on-paper-strong);
+    margin-bottom: var(--s-2);
+  }
+  .context-card-desc {
+    font: 400 13px/1.55 var(--font-sans);
+    color: var(--text-on-paper-muted);
+  }
+  .context-position {
+    margin-top: var(--s-7);
+    padding: var(--s-5);
+    background: var(--accent-natural-soft);
+    border-left: 3px solid var(--accent-natural);
+  }
+  .context-position-eyebrow {
+    font: 500 10px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--accent-natural);
+    margin-bottom: var(--s-2);
+  }
+  .context-position-text {
+    font: 500 17px/1.45 var(--font-sans);
+    color: var(--text-on-paper-strong);
+    max-width: 60ch;
+  }
+
+  /* === SLIDE 05 RECEITA === */
+  .receita-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--s-7);
+    margin-top: var(--s-6);
+    align-items: start;
+  }
+  .calculator {
+    background: var(--bg-paper-3);
+    border: 1px solid var(--border-paper);
+    padding: var(--s-6);
+  }
+  .calc-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: var(--s-6);
+    padding-bottom: var(--s-4);
+    border-bottom: 1px solid var(--border-paper);
+  }
+  .calc-title {
+    font: 500 12px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-paper-muted);
+  }
+  .scenario-pills { display: flex; gap: var(--s-1); }
+  .scenario-pill {
+    font: 500 11px/1 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    padding: 8px 12px;
+    background: transparent;
+    border: 1px solid var(--border-paper-2);
+    color: var(--text-on-paper-muted);
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .scenario-pill.active {
+    background: var(--text-on-paper-strong);
+    color: var(--bg-paper);
+    border-color: var(--text-on-paper-strong);
+  }
+  .calc-sliders { display: flex; flex-direction: column; gap: var(--s-5); margin-bottom: var(--s-6); }
+  .slider-group label {
+    display: flex; justify-content: space-between;
+    font: 500 12px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--text-on-paper-muted);
+    margin-bottom: var(--s-2);
+  }
+  .slider-value {
+    color: var(--accent-revenue); font-weight: 600;
+  }
+  input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none; appearance: none;
+    height: 2px; background: var(--border-paper-2);
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px;
+    background: var(--accent-revenue);
+    cursor: pointer;
+    border: 2px solid var(--bg-paper-3);
+    box-shadow: 0 0 0 1px var(--accent-revenue);
+  }
+  .calc-output {
+    border-top: 1px solid var(--border-paper-2);
+    padding-top: var(--s-5);
+  }
+  .output-main { margin-bottom: var(--s-4); }
+  .output-label {
+    font: 500 10px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-paper-muted);
+    margin-bottom: var(--s-2);
+  }
+  .output-value {
+    font: 600 clamp(36px, 3.5vw, 48px)/1 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: var(--accent-revenue);
+    font-variant-numeric: tabular-nums;
+  }
+  .output-secondary {
+    display: inline-block;
+    margin-right: var(--s-5);
+  }
+  .output-secondary .output-value {
+    font-size: 22px;
+    color: var(--text-on-paper-strong);
+  }
+
+  .pillars-wrap {
+    display: flex; flex-direction: column; gap: var(--s-3);
+  }
+  #donut-chart { height: 320px; margin-bottom: var(--s-4); }
+  .pillars-list { display: flex; flex-direction: column; gap: var(--s-2); }
+  .pillar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--border-paper);
+    background: transparent;
+    cursor: pointer;
+    transition: all .2s ease;
+    align-items: baseline;
+  }
+  .pillar:hover, .pillar.active {
+    border-color: var(--accent-revenue);
+    background: var(--bg-paper-3);
+  }
+  .pillar-num {
+    font: 500 10px/1 var(--font-mono);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-on-paper-faint);
+  }
+  .pillar-name {
+    font: 600 16px/1.3 var(--font-sans);
+    color: var(--text-on-paper-strong);
+  }
+  .pillar-share {
+    font: 500 14px/1 var(--font-mono);
+    color: var(--accent-revenue);
+    font-variant-numeric: tabular-nums;
+  }
+  .pillar-detail {
+    grid-column: 1 / -1;
+    font: 400 13px/1.5 var(--font-sans);
+    color: var(--text-on-paper-muted);
+    padding-top: var(--s-2);
+    display: none;
+  }
+  .pillar.active .pillar-detail { display: block; }
+
+  .receita-anchor {
+    margin-top: var(--s-7);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--border-paper-2);
+    font: 400 italic clamp(20px, 2vw, 26px)/1.4 var(--font-serif);
+    color: var(--text-on-paper-strong);
+    max-width: 40ch;
+  }
+
+  /* === SLIDE 06 PERSONAS === */
+  .persona-tabs {
+    display: flex; flex-wrap: wrap; gap: var(--s-2);
+    margin-top: var(--s-5);
+    margin-bottom: var(--s-6);
+  }
+  .persona-tab {
+    font: 500 11px/1 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    padding: 12px 18px;
+    background: transparent;
+    border: 1px solid var(--border-paper-2);
+    color: var(--text-on-paper-muted);
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .persona-tab.active {
+    background: var(--accent-people);
+    color: var(--bg-paper);
+    border-color: var(--accent-people);
+  }
+  .persona-panel {
+    background: var(--bg-paper-3);
+    border: 1px solid var(--border-paper);
+    padding: var(--s-6);
+    position: relative;
+    min-height: 380px;
+  }
+  .persona-glyph {
+    position: absolute; top: var(--s-5); right: var(--s-6);
+    width: 64px; height: 64px;
+    opacity: 0.12;
+    color: var(--accent-people);
+  }
+  .persona-name {
+    font: 600 28px/1.2 var(--font-sans);
+    letter-spacing: -0.015em;
+    color: var(--text-on-paper-strong);
+    margin-bottom: var(--s-2);
+  }
+  .persona-tagline {
+    font: 400 italic 17px/1.4 var(--font-serif);
+    color: var(--accent-people);
+    margin-bottom: var(--s-5);
+    max-width: 50ch;
+  }
+  .persona-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: var(--s-5);
+    margin-top: var(--s-5);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--border-paper);
+  }
+  .persona-cell {
+    display: flex; flex-direction: column;
+  }
+  .persona-cell-label {
+    font: 500 10px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-paper-muted);
+    margin-bottom: var(--s-3);
+  }
+  .persona-vis-bar { height: 28px; position: relative; }
+  .persona-vis-bar svg { width: 100%; height: 100%; }
+  .persona-vis-dots {
+    display: grid; grid-template-columns: repeat(12, 1fr);
+    gap: 3px; height: 12px;
+  }
+  .persona-vis-dot {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: var(--border-paper-2);
+  }
+  .persona-vis-dot.filled { background: var(--accent-people); }
+  .persona-vis-eq {
+    display: flex; gap: 6px; height: 36px; align-items: flex-end;
+  }
+  .persona-vis-eq-bar {
+    flex: 1;
+    background: var(--accent-people);
+    min-height: 4px;
+  }
+  .persona-cell-value {
+    font: 500 13px/1.4 var(--font-sans);
+    color: var(--text-on-paper-strong);
+    margin-top: var(--s-2);
+  }
+  .persona-text-cell .persona-cell-value {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-on-paper);
+  }
+
+  /* === SLIDE 07 CANAIS === */
+  .channel-toggle {
+    display: flex; gap: var(--s-2);
+    margin-top: var(--s-5);
+    margin-bottom: var(--s-6);
+  }
+  .channel-toggle button {
+    font: 500 11px/1 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.16em;
+    padding: 14px 22px;
+    background: transparent;
+    border: 1px solid var(--border-paper-2);
+    color: var(--text-on-paper-muted);
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .channel-toggle button.active {
+    background: var(--text-on-paper-strong);
+    color: var(--bg-paper);
+    border-color: var(--text-on-paper-strong);
+  }
+  .channels-chart {
+    height: 480px;
+    background: var(--bg-paper-3);
+    border: 1px solid var(--border-paper);
+    padding: var(--s-5);
+  }
+  .channel-insight {
+    margin-top: var(--s-5);
+    padding-left: var(--s-4);
+    border-left: 2px solid var(--accent);
+    font: 400 italic 18px/1.5 var(--font-serif);
+    color: var(--text-on-paper-strong);
+    max-width: 50ch;
+  }
+  .chart-note {
+    margin-top: var(--s-4);
+    font: 400 12px/1.55 var(--font-sans);
+    color: var(--text-on-paper-faint);
+    max-width: 80ch;
+  }
+
+  /* === SLIDE 08 ROADMAP === */
+  .roadmap {
+    margin-top: var(--s-7);
+    position: relative;
+  }
+  .roadmap-line {
+    position: absolute;
+    top: 22px; left: 0; right: 0;
+    height: 1px;
+    background: var(--border-paper-2);
+  }
+  .roadmap-progress {
+    position: absolute;
+    top: 22px; left: 0;
+    height: 1px;
+    background: var(--accent);
+  }
+  .roadmap-stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-5);
+    position: relative;
+  }
+  .stage { padding-top: var(--s-7); position: relative; cursor: pointer; }
+  .stage-marker {
+    position: absolute;
+    top: 16px; left: 0;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-paper-2);
+    transition: all .2s ease;
+  }
+  .stage:hover .stage-marker { border-color: var(--accent); }
+  .stage.opening .stage-marker {
+    background: var(--accent-revenue);
+    border-color: var(--accent-revenue);
+    box-shadow: 0 0 0 4px rgba(178,135,58,0.18);
+  }
+  .stage-label {
+    font: 500 10px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-paper-faint);
+    margin-bottom: var(--s-2);
+  }
+  .stage-title {
+    font: 600 22px/1.2 var(--font-sans);
+    letter-spacing: -0.015em;
+    color: var(--text-on-paper-strong);
+    margin-bottom: var(--s-2);
+  }
+  .stage.opening .stage-title { color: var(--accent-revenue); }
+  .stage-dates {
+    font: 500 12px/1 var(--font-mono);
+    color: var(--text-on-paper-muted);
+    margin-bottom: var(--s-3);
+  }
+  .stage-deliverable {
+    font: 400 13px/1.55 var(--font-sans);
+    color: var(--text-on-paper-muted);
+    margin-bottom: var(--s-3);
+  }
+  .stage-kpis {
+    padding-top: var(--s-3);
+    border-top: 1px dashed var(--border-paper);
+  }
+  .stage-kpi-label {
+    font: 500 9px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-paper-faint);
+    margin-bottom: var(--s-2);
+  }
+  .stage-kpi {
+    font: 500 11px/1.5 var(--font-sans);
+    color: var(--text-on-paper);
+    padding-left: 10px; position: relative;
+  }
+  .stage-kpi::before {
+    content: ''; position: absolute; left: 0; top: 8px;
+    width: 4px; height: 1px; background: var(--accent);
+  }
+  .stage.opening .stage-kpi::before { background: var(--accent-revenue); }
+
+  /* Governança bloco */
+  .roadmap-governance {
+    margin-top: var(--s-7);
+    padding: var(--s-5);
+    background: var(--bg-paper-3);
+    border: 1px solid var(--border-paper);
+    display: grid;
+    grid-template-columns: auto 1fr 1fr 1fr;
+    gap: var(--s-5);
+    align-items: start;
+  }
+  .gov-label {
+    font: 500 10px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--accent);
+    align-self: center;
+    border-right: 1px solid var(--border-paper-2);
+    padding-right: var(--s-5);
+  }
+  .gov-item-label {
+    font: 500 9px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--text-on-paper-muted);
+    margin-bottom: var(--s-2);
+  }
+  .gov-item-value {
+    font: 600 14px/1.4 var(--font-sans);
+    color: var(--text-on-paper-strong);
+    margin-bottom: 4px;
+  }
+  .gov-item-desc {
+    font: 400 11px/1.5 var(--font-sans);
+    color: var(--text-on-paper-muted);
+  }
+  .roadmap-tagline {
+    margin-top: var(--s-7);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--border-paper-2);
+    font: 500 14px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--accent);
+  }
+
+  /* === SLIDE 09 INVESTIMENTO === */
+  .invest-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--s-7);
+    margin-top: var(--s-6);
+    align-items: start;
+  }
+  .data-table {
+    width: 100%; border-collapse: collapse;
+    font: 400 14px/1.6 var(--font-sans);
+  }
+  .data-table th {
+    font: 500 10px/1.4 var(--font-mono);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-on-paper-muted);
+    text-align: left; padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--border-paper-2);
+  }
+  .data-table td {
+    padding: var(--s-4) var(--s-3) var(--s-4) 0;
+    border-bottom: 1px solid var(--border-paper);
+    color: var(--text-on-paper);
+    vertical-align: top;
+  }
+  .data-table .col-phase {
+    font-weight: 600;
+    color: var(--text-on-paper-strong);
+  }
+  .data-table .col-duration {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-on-paper-muted);
+  }
+  .data-table .col-value {
+    font-family: var(--font-mono);
+    color: var(--text-on-paper-strong);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .data-table .col-conditions {
+    font-size: 12px;
+    color: var(--text-on-paper-muted);
+  }
+  .data-table tr.optional .col-phase span {
+    color: var(--text-on-paper-faint);
+    font-weight: 400;
+    margin-left: var(--s-2);
+  }
+  .data-table tr.total td {
+    border-top: 1px solid var(--accent-revenue);
+    border-bottom: none;
+    padding-top: var(--s-5);
+    color: var(--accent-revenue);
+    font-weight: 600;
+  }
+  .data-table tr.total .col-value {
+    font-size: 18px;
+  }
+
+  .invest-toggle {
+    display: flex; align-items: center; gap: var(--s-3);
+    margin-top: var(--s-4);
+    font: 500 12px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--text-on-paper-muted);
+  }
+  .toggle-switch {
+    width: 36px; height: 20px;
+    background: var(--border-paper-2);
+    border-radius: 999px; position: relative;
+    cursor: pointer; transition: background .2s ease;
+  }
+  .toggle-switch::after {
+    content: ''; position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    background: var(--bg-paper);
+    border-radius: 50%;
+    transition: transform .2s ease;
+  }
+  .toggle-switch.active { background: var(--accent-revenue); }
+  .toggle-switch.active::after { transform: translateX(16px); }
+
+  .invest-comparison {
+    background: var(--bg-paper-3);
+    border: 1px solid var(--border-paper);
+    padding: var(--s-5);
+  }
+  .invest-comparison-title {
+    font: 500 11px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-paper-muted);
+    margin-bottom: var(--s-5);
+  }
+  .invest-bar-row { margin-bottom: var(--s-5); }
+  .invest-bar-label {
+    display: flex; justify-content: space-between;
+    margin-bottom: var(--s-2);
+    font: 500 12px/1.4 var(--font-sans);
+  }
+  .invest-bar-name { color: var(--text-on-paper); }
+  .invest-bar-value {
+    font-family: var(--font-mono);
+    color: var(--text-on-paper-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .invest-bar-track {
+    height: 8px;
+    background: var(--border-paper);
+    position: relative;
+  }
+  .invest-bar-fill {
+    height: 100%;
+    background: var(--accent-revenue);
+    transition: width .8s cubic-bezier(.2,.7,.2,1);
+  }
+  .invest-bar-fill.soft {
+    background: var(--accent-revenue-soft);
+    border: 1px solid var(--accent-revenue);
+  }
+  .invest-perspective {
+    margin-top: var(--s-7);
+    padding: var(--s-5);
+    background: var(--bg-paper-3);
+    border-left: 3px solid var(--accent-revenue);
+  }
+  .invest-perspective-anchor {
+    font: 500 22px/1.35 var(--font-sans);
+    letter-spacing: -0.01em;
+    color: var(--text-on-paper-strong);
+    margin-bottom: var(--s-2);
+  }
+  .invest-perspective-anchor strong { color: var(--accent-revenue); font-weight: 600; }
+  .invest-perspective-desc {
+    font: 400 14px/1.55 var(--font-sans);
+    color: var(--text-on-paper-muted);
+  }
+
+  /* === SLIDE 10 BENCHMARK === */
+  .benchmark-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-4);
+    margin-top: var(--s-7);
+  }
+  .bm-card {
+    padding: var(--s-5);
+    background: var(--bg-paper-3);
+    border: 1px solid var(--border-paper);
+    border-top: 2px solid var(--accent);
+  }
+  .bm-card.featured {
+    background: var(--bg-paper);
+    border-top-color: var(--accent-natural);
+    box-shadow: 0 1px 0 var(--accent-natural);
+  }
+  .bm-card-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: var(--s-5);
+  }
+  .bm-flag {
+    font: 500 10px/1 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    padding: 4px 8px;
+    border: 1px solid var(--border-paper-2);
+    color: var(--text-on-paper-muted);
+  }
+  .bm-card.featured .bm-flag {
+    border-color: var(--accent-natural);
+    color: var(--accent-natural);
+  }
+  .bm-name {
+    font: 600 18px/1.2 var(--font-sans);
+    letter-spacing: -0.01em;
+    color: var(--text-on-paper-strong);
+    text-align: right;
+  }
+  .bm-stats { margin-bottom: var(--s-4); }
+  .bm-stat {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: var(--s-2) 0;
+    border-bottom: 1px dashed var(--border-paper);
+  }
+  .bm-stat:last-child { border-bottom: none; }
+  .bm-stat-value {
+    font: 600 22px/1 var(--font-sans);
+    color: var(--text-on-paper-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .bm-card.featured .bm-stat-value { color: var(--accent-natural); }
+  .bm-stat-label {
+    font: 500 10px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--text-on-paper-muted);
+  }
+  .bm-tag {
+    font: 400 12px/1.5 var(--font-sans);
+    color: var(--text-on-paper-muted);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--border-paper);
+  }
+
+  .bubble-chart {
+    margin-top: var(--s-7);
+    height: 380px;
+    background: var(--bg-paper-3);
+    border: 1px solid var(--border-paper);
+    padding: var(--s-5);
+  }
+
+  .benchmark-context {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--s-6);
+    margin-top: var(--s-7);
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--border-paper-2);
+  }
+  .bm-context-row {}
+  .bm-context-num {
+    font: 600 clamp(40px, 4.5vw, 64px)/1 var(--font-sans);
+    letter-spacing: -0.03em;
+    color: var(--accent-natural);
+    margin-bottom: var(--s-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .bm-context-label {
+    font: 500 13px/1.4 var(--font-sans);
+    color: var(--text-on-paper-strong);
+    margin-bottom: var(--s-2);
+  }
+  .bm-context-desc {
+    font: 400 13px/1.55 var(--font-sans);
+    color: var(--text-on-paper-muted);
+  }
+  .benchmark-note {
+    margin-top: var(--s-6);
+    font: 400 11px/1.55 var(--font-sans);
+    color: var(--text-on-paper-faint);
+    max-width: 90ch;
+  }
+
+  /* === FAQ no CTA === */
+  .faq-block {
+    margin: var(--s-7) 0 var(--s-6);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--border-dark);
+  }
+  .faq-label {
+    font: 500 10px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.22em;
+    color: var(--accent-action);
+    margin-bottom: var(--s-5);
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-5) var(--s-7);
+  }
+  .faq-item { }
+  .faq-q {
+    font: 500 italic 17px/1.35 var(--font-serif);
+    color: var(--text-on-dark-strong);
+    margin-bottom: var(--s-2);
+    letter-spacing: -0.005em;
+  }
+  .faq-a {
+    font: 400 13px/1.55 var(--font-sans);
+    color: rgba(242,239,230,0.72);
+  }
+
+  /* === SLIDE 11 CTA === */
+  .cta-content { padding: var(--s-7) 0; text-align: left; }
+  .cta-anchor {
+    font: 400 italic clamp(22px, 2vw, 28px)/1.4 var(--font-serif);
+    color: var(--accent-action);
+    max-width: 30ch;
+    margin: var(--s-6) 0 var(--s-7);
+  }
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-3);
+    margin-bottom: var(--s-7);
+    max-width: 900px;
+  }
+  .checklist-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    border: 1px solid var(--border-dark-2);
+    background: var(--bg-dark-2);
+    align-items: start;
+  }
+  .checklist-num {
+    font: 500 10px/1 var(--font-mono);
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent-action);
+    padding-top: 3px;
+  }
+  .checklist-text {
+    font: 400 14px/1.5 var(--font-sans);
+    color: var(--text-on-dark);
+  }
+  .cta-actions {
+    display: flex; align-items: center; gap: var(--s-6);
+    flex-wrap: wrap;
+  }
+  .cta-button {
+    display: inline-flex; align-items: center; gap: var(--s-3);
+    font: 600 14px/1 var(--font-sans);
+    letter-spacing: -0.005em;
+    padding: 18px 28px;
+    background: var(--accent-action);
+    color: var(--bg-dark);
+    border: 1px solid var(--accent-action);
+    text-decoration: none;
+    transition: all .15s ease;
+  }
+  .cta-button:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(199,224,79,0.18); }
+  .cta-button svg { width: 18px; height: 18px; }
+  .cta-secondary {
+    font: 400 13px/1.4 var(--font-sans);
+    color: var(--text-on-dark-muted);
+    max-width: 36ch;
+  }
+  .cta-portal {
+    width: 120px; height: auto; opacity: 0.5;
+    margin-bottom: var(--s-7);
+    color: var(--accent-action);
+  }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    padding: var(--s-7) 0 var(--s-5);
+    border-top: 1px solid var(--border-dark);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr;
+    gap: var(--s-6);
+    padding-bottom: var(--s-6);
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .footer-tagline {
+    margin-top: var(--s-3);
+    font: 400 italic 16px/1.5 var(--font-serif);
+    color: rgba(242,239,230,0.7);
+    max-width: 56ch;
+  }
+  .footer-contact {
+    font: 400 14px/1.6 var(--font-sans);
+    color: var(--text-on-dark-muted);
+    text-align: right;
+  }
+  .footer-contact a { color: var(--text-on-dark); text-decoration: none; }
+  .footer-contact a:hover { color: var(--accent); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: var(--s-4);
+    font: 500 11px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-dark-faint);
+  }
+
+  /* === Animação on-scroll === */
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* === BUBBLE CHART D3 (substitui ApexCharts) === */
+  .bubble-chart {
+    position: relative;
+    margin-top: var(--s-7);
+    background: var(--bg-paper-3);
+    border: 1px solid var(--border-paper);
+    padding: var(--s-5) var(--s-6) var(--s-6);
+    height: auto;
+  }
+  .bubble-chart svg {
+    display: block; width: 100%; height: auto; overflow: visible;
+    font-family: var(--font-sans);
+  }
+  .bubble-chart .axis path,
+  .bubble-chart .axis line { stroke: rgba(20,22,15,0.20); shape-rendering: crispEdges; }
+  .bubble-chart .axis text {
+    font: 500 10px/1 var(--font-mono); fill: #5A5F52; letter-spacing: 0.02em;
+  }
+  .bubble-chart .axis-title {
+    font: 500 10px/1 var(--font-mono); fill: #5A5F52;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .bubble-chart .grid line {
+    stroke: #14160F; stroke-opacity: 0.10; stroke-dasharray: 2 3; shape-rendering: crispEdges;
+  }
+  .bubble-chart .grid path { stroke: none; }
+  .bubble-chart .threshold-line {
+    stroke: #14160F; stroke-opacity: 0.32; stroke-dasharray: 4 4; stroke-width: 1;
+  }
+  .bubble-chart .threshold-label {
+    font: 500 9.5px/1 var(--font-mono); fill: #5A5F52;
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .bubble-chart .bubble {
+    cursor: default; transition: opacity .25s ease, stroke-width .2s ease;
+  }
+  .bubble-chart .bubble.ref {
+    fill: #8FA88A; fill-opacity: 0.55; stroke: #6B8E6F; stroke-width: 1.5;
+  }
+  .bubble-chart .bubble.hero {
+    fill: #2F6B3C; fill-opacity: 0.88; stroke: #1F4A28; stroke-width: 1.5;
+  }
+  .bubble-chart .lbl-name {
+    font: 600 12px/1.2 var(--font-sans); fill: var(--text-on-paper); letter-spacing: -0.005em;
+  }
+  .bubble-chart .lbl-data {
+    font: 500 10.5px/1 var(--font-mono); fill: #5A5F52; letter-spacing: 0.02em;
+  }
+  .bubble-chart .lbl-hero-name {
+    font: 600 13.5px/1.15 var(--font-sans); fill: #1F4A28; letter-spacing: -0.01em;
+  }
+  .bubble-chart .lbl-hero-tag {
+    font: 400 italic 12px/1.2 var(--font-serif); fill: #2F6B3C;
+  }
+  .bubble-chart .lbl-hero-data {
+    font: 500 10.5px/1 var(--font-mono); fill: #2F6B3C; letter-spacing: 0.02em;
+  }
+  .bubble-chart .leader {
+    stroke: #2F6B3C; stroke-opacity: 0.45; stroke-width: 1; stroke-dasharray: 2 3; fill: none;
+  }
+  .bubble-chart .pulse-ring {
+    fill: none; stroke: #2F6B3C; stroke-width: 1.5;
+    transform-origin: center; transform-box: fill-box;
+    animation: bubblePulse 2.6s cubic-bezier(.4,0,.2,1) infinite;
+  }
+  .bubble-chart .pulse-ring.delay { animation-delay: 1.3s; }
+  @keyframes bubblePulse {
+    0%   { transform: scale(1); opacity: 0.55; }
+    70%  { transform: scale(1.55); opacity: 0; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+  .bubble-chart.is-hovering .bubble:not(.is-active) { opacity: 0.22; }
+  .bubble-chart.is-hovering .lbl-group:not(.is-active) { opacity: 0.28; }
+  .bubble-chart .bubble.is-active { stroke-width: 2.25; fill-opacity: 1; }
+  .bubble-tip {
+    position: absolute; pointer-events: none; z-index: 5;
+    background: #11150F; color: #F2EFE6;
+    border: 1px solid rgba(242,239,230,0.16);
+    padding: 10px 13px; font-family: var(--font-sans); font-size: 12px;
+    min-width: 180px; opacity: 0;
+    transform: translate(-50%, calc(-100% - 14px));
+    transition: opacity .15s ease;
+  }
+  .bubble-tip.visible { opacity: 1; }
+  .bubble-tip .tt-name {
+    text-transform: uppercase; letter-spacing: 0.14em;
+    font-size: 10px; color: #8B948A; margin-bottom: 5px;
+  }
+  .bubble-tip .tt-row {
+    font-family: var(--font-mono); font-size: 12px; line-height: 1.5;
+  }
+  .bubble-tip .tt-rev {
+    font-family: var(--font-mono); font-size: 11px; color: #C9C2A6;
+    margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(242,239,230,0.10);
+  }
+
+  /* === SIMULADOR FLUTUANTE — botão launcher destacado === */
+  .simulator-launcher {
+    position: fixed; top: 24px; left: 24px; z-index: 200;
+    font: 600 12px/1 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.2em;
+    padding: 16px 22px;
+    background: var(--accent); color: var(--bg-dark);
+    border: 0; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 12px;
+    transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease, background .2s ease;
+    box-shadow: 0 4px 16px rgba(107,142,111,0.35), 0 0 0 0 rgba(107,142,111,0.4);
+    animation: launcherEntrance 1s cubic-bezier(.2,.8,.2,1) 0.6s both, launcherHalo 2.4s ease-out 1.6s infinite;
+  }
+  @keyframes launcherEntrance {
+    0% { opacity: 0; transform: translateY(-12px) scale(0.95); }
+    60% { opacity: 1; transform: translateY(2px) scale(1.02); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes launcherHalo {
+    0% { box-shadow: 0 4px 16px rgba(107,142,111,0.35), 0 0 0 0 rgba(107,142,111,0.5); }
+    70% { box-shadow: 0 4px 16px rgba(107,142,111,0.35), 0 0 0 14px rgba(107,142,111,0); }
+    100% { box-shadow: 0 4px 16px rgba(107,142,111,0.35), 0 0 0 0 rgba(107,142,111,0); }
+  }
+  .simulator-launcher:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(107,142,111,0.5);
+    background: #7CA078;
+    animation: launcherEntrance 1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .simulator-launcher.is-open { opacity: 0; pointer-events: none; }
+  .simulator-launcher .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--bg-dark);
+  }
+  .simulator-launcher .arrow {
+    display: inline-block; transition: transform .25s ease;
+  }
+  .simulator-launcher:hover .arrow { transform: translateX(3px); }
+  .simulator-launcher .badge-new {
+    position: absolute; top: -8px; right: -8px;
+    background: var(--accent-action); color: var(--bg-dark);
+    font: 700 9px/1 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    padding: 4px 7px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .simulator-panel {
+    position: fixed; top: 24px; left: 24px; z-index: 201;
+    width: 360px; max-width: calc(100vw - 48px);
+    background: var(--bg-dark); color: var(--text-on-dark);
+    border: 1px solid var(--accent);
+    padding: var(--s-5);
+    transform: translateX(-110%); opacity: 0;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
+  }
+  .simulator-panel.is-open { transform: translateX(0); opacity: 1; }
+  .sim-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: var(--s-4);
+    padding-bottom: var(--s-3);
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .sim-title {
+    font: 600 11px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.22em;
+    color: var(--accent);
+  }
+  .sim-close {
+    background: transparent; border: 0; color: var(--text-on-dark-muted);
+    cursor: pointer; font: 500 14px/1 var(--font-sans); padding: 4px 8px;
+  }
+  .sim-close:hover { color: var(--text-on-dark); }
+  .sim-presets {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px;
+    margin-bottom: var(--s-4);
+  }
+  .sim-preset {
+    font: 500 10px/1 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    padding: 10px 8px; background: transparent;
+    border: 1px solid var(--border-dark-2);
+    color: var(--text-on-dark-muted); cursor: pointer;
+    transition: all .15s ease;
+  }
+  .sim-preset.active {
+    background: var(--accent); color: var(--bg-dark); border-color: var(--accent);
+  }
+  .sim-slider { margin-bottom: var(--s-4); }
+  .sim-slider-label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font: 500 10px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--text-on-dark-muted);
+    margin-bottom: 8px;
+  }
+  .sim-slider-value {
+    color: var(--accent); font-weight: 600; font-size: 12px;
+  }
+  .sim-slider input[type="range"] {
+    width: 100%; -webkit-appearance: none; appearance: none;
+    height: 2px; background: var(--border-dark-2); outline: none;
+  }
+  .sim-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px; background: var(--accent);
+    cursor: pointer; border: 2px solid var(--bg-dark);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .sim-output {
+    margin-top: var(--s-4); padding-top: var(--s-4);
+    border-top: 1px solid var(--border-dark);
+  }
+  .sim-output-label {
+    font: 500 10px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-dark-muted); margin-bottom: 4px;
+  }
+  .sim-output-value {
+    font: 600 28px/1 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: var(--text-on-dark-strong);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: var(--s-3);
+  }
+  .sim-deltas {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3);
+    margin-top: var(--s-3);
+  }
+  .sim-delta-cell {
+    font: 500 10px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--text-on-dark-muted);
+  }
+  .sim-delta-value {
+    display: block; font-family: var(--font-mono); font-size: 14px;
+    color: var(--text-on-dark); margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .sim-base-legend {
+    margin-top: var(--s-3);
+    padding: 10px 12px;
+    background: var(--bg-dark-2);
+    border-left: 2px solid var(--accent);
+    font: 400 11px/1.55 var(--font-sans);
+    color: rgba(242,239,230,0.78);
+  }
+  .sim-base-legend strong {
+    color: var(--accent); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em; font-size: 10px;
+  }
+  .sim-base-legend em {
+    font-family: var(--font-mono); font-style: normal;
+    color: var(--text-on-dark);
+  }
+  .sim-hint {
+    font: 400 italic 11px/1.5 var(--font-serif);
+    color: var(--text-on-dark-muted);
+    margin-top: var(--s-3);
+  }
+  /* sinaliza valores que vêm do simulador (pulse sutil) */
+  .scenario-driven {
+    transition: color .35s ease;
+  }
+  .scenario-driven.flash {
+    animation: scenarioFlash 0.6s ease-out;
+  }
+  @keyframes scenarioFlash {
+    0%, 100% { background: transparent; }
+    30% { background: var(--accent-soft); }
+  }
+  @media (max-width: 720px) {
+    .simulator-launcher, .simulator-panel { display: none; }
+  }
+
+  /* === STICKY SLIDE NAV === */
+  .slide-nav {
+    position: fixed; top: 50%; right: 24px;
+    transform: translateY(-50%); z-index: 100;
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 14px 12px;
+    mix-blend-mode: difference;
+  }
+  .slide-nav-item {
+    display: flex; align-items: center; justify-content: flex-end;
+    gap: 12px; cursor: pointer; text-decoration: none;
+    transition: gap .25s cubic-bezier(.2,.8,.2,1);
+  }
+  .slide-nav-label {
+    font: 500 10px/1 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: rgba(242,239,230,0.85);
+    opacity: 0; transform: translateX(6px);
+    transition: opacity .25s ease, transform .25s cubic-bezier(.2,.8,.2,1);
+    white-space: nowrap; pointer-events: none;
+  }
+  .slide-nav-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(242,239,230,0.45);
+    transition: all .25s cubic-bezier(.2,.8,.2,1); flex-shrink: 0;
+  }
+  .slide-nav-item:hover .slide-nav-label { opacity: 1; transform: translateX(0); }
+  .slide-nav-item:hover .slide-nav-dot {
+    background: rgba(242,239,230,0.95); transform: scale(1.4);
+  }
+  .slide-nav-item.active .slide-nav-dot {
+    width: 8px; height: 8px;
+    background: var(--nav-accent, #6B8E6F);
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.12);
+  }
+  .slide-nav-item.active .slide-nav-label {
+    opacity: 1; transform: translateX(0);
+    color: var(--nav-accent, #6B8E6F);
+  }
+
+  /* === Counter / Pillar hover === */
+  .count[data-counting="true"] { font-variant-numeric: tabular-nums; }
+  .pillar.highlight {
+    border-color: var(--accent-revenue);
+    background: var(--accent-revenue-soft);
+  }
+  .pillar.dimmed { opacity: 0.4; }
+  .pillar { transition: opacity .2s ease, border-color .2s ease, background .2s ease; }
+
+  /* === Roadmap progress animado === */
+  .roadmap-progress { width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .roadmap-progress.in { width: 8%; }
+
+  /* === Ecossistema regional (substitui mapa SC) === */
+  .ecosystem-strip {
+    width: 100%; max-width: 320px;
+    padding: var(--s-4) var(--s-5);
+    background: var(--bg-paper-3);
+    border: 1px solid var(--border-paper);
+  }
+  .ecosystem-label {
+    font: 500 10px/1.4 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--accent-natural);
+    margin-bottom: var(--s-3);
+  }
+  .ecosystem-grid {
+    display: flex; flex-direction: column;
+  }
+  .eco-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-paper);
+    font-size: 13px;
+  }
+  .eco-row:last-child { border-bottom: none; }
+  .eco-name {
+    font: 500 13px/1.4 var(--font-sans);
+    color: var(--text-on-paper);
+  }
+  .eco-dist {
+    font: 500 11px/1 var(--font-mono);
+    color: var(--text-on-paper-muted);
+    letter-spacing: 0.06em;
+  }
+  /* === Mapa SC legacy (mantido caso volte) === */
+  .sc-map {
+    position: relative; width: 100%; max-width: 320px;
+    aspect-ratio: 1.4;
+    padding: 14px; margin: 0 auto;
+    background: var(--bg-paper-3); border: 1px solid var(--border-paper);
+  }
+  .sc-map-label {
+    position: absolute; top: 10px; left: 14px;
+    font: 500 9px/1 var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text-on-paper-faint);
+  }
+  .sc-map svg { width: 100%; height: 100%; overflow: visible; }
+  .sc-map-pin-pulse {
+    transform-origin: center;
+    animation: scPinPulse 2s ease-out infinite;
+  }
+  @keyframes scPinPulse {
+    0%   { r: 4; opacity: 0.6; }
+    70%  { r: 22; opacity: 0; }
+    100% { r: 22; opacity: 0; }
+  }
+  .sc-map-bc-label {
+    font: 600 9px/1 var(--font-mono);
+    fill: var(--accent-natural);
+    text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .sc-map-coord {
+    font: 400 8px/1 var(--font-mono);
+    fill: var(--text-on-paper-faint);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bubble-chart .pulse-ring,
+    .sc-map-pin-pulse { animation: none; opacity: 0; }
+    .roadmap-progress { width: 8%; transition: none; }
+    .slide-nav-item, .slide-nav-label, .slide-nav-dot { transition: none; }
+  }
+  @media (max-width: 720px) {
+    .slide-nav { display: none; }
+  }
+
+  /* === Responsive minimal === */
+  @media (max-width: 900px) {
+    .stakes-grid, .context-grid, .receita-grid, .invest-grid, .benchmark-context, .footer-grid { grid-template-columns: 1fr; gap: var(--s-5); }
+    .benchmark-grid { grid-template-columns: 1fr 1fr; }
+    .roadmap-stages { grid-template-columns: 1fr; gap: var(--s-7); }
+    .roadmap-line, .roadmap-progress { display: none; }
+    .checklist { grid-template-columns: 1fr; }
+    .persona-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Simulador flutuante: cliente brinca com cenário, valores propagam em todos slides -->
+<button class="simulator-launcher" id="sim-launcher" aria-label="Abrir simulador de cenário" title="Ajuste premissas e veja todos os números mudarem ao longo do material">
+  <span class="dot"></span>
+  Simular cenário
+  <span class="arrow">→</span>
+  <span class="badge-new">Novo</span>
+</button>
+<aside class="simulator-panel" id="sim-panel" aria-hidden="true">
+  <div class="sim-header">
+    <div class="sim-title">— Simulador /PLAN</div>
+    <button class="sim-close" id="sim-close" aria-label="Fechar simulador">×</button>
+  </div>
+  <div class="sim-presets">
+    <button class="sim-preset" data-preset="conservador">Conservador</button>
+    <button class="sim-preset active" data-preset="base">Base</button>
+    <button class="sim-preset" data-preset="otimista">Otimista</button>
+  </div>
+  <div class="sim-slider">
+    <div class="sim-slider-label"><span>Visitantes / dia</span><span class="sim-slider-value" id="sim-vis-value">375</span></div>
+    <input type="range" id="sim-visitors" min="200" max="500" step="25" value="375">
+  </div>
+  <div class="sim-slider">
+    <div class="sim-slider-label"><span>Ticket total (R$)</span><span class="sim-slider-value" id="sim-ticket-value">R$ 100</span></div>
+    <input type="range" id="sim-ticket" min="60" max="120" step="5" value="100">
+  </div>
+  <div class="sim-slider">
+    <div class="sim-slider-label"><span>Conversão em passe (%)</span><span class="sim-slider-value" id="sim-passe-value">8%</span></div>
+    <input type="range" id="sim-passe" min="2" max="15" step="1" value="8">
+  </div>
+  <div class="sim-output">
+    <div class="sim-output-label">Receita mensal projetada</div>
+    <div class="sim-output-value" id="sim-rev-month">R$ 836 mil</div>
+    <div class="sim-deltas">
+      <div class="sim-delta-cell">Receita anual<span class="sim-delta-value" id="sim-rev-year">R$ 10,0 mi</span></div>
+      <div class="sim-delta-cell" title="Diferença em relação ao cenário Base (280 visitantes/dia · R$ 95 ticket · 8% passe)">
+        Δ vs. Base<span class="sim-delta-value" id="sim-delta-base">+0%</span>
+      </div>
+    </div>
+    <div class="sim-base-legend">
+      <strong>Base de referência:</strong> 280 visitantes/dia · R$ 95 ticket · 8% conversão em passe = R$ 836 mil/mês.
+      <br>O <em>Δ vs. Base</em> mostra quanto o cenário atual difere desse ponto.
+    </div>
+    <div class="sim-hint">Mexa nos sliders e veja stakes, investimento e benchmark se ajustarem.</div>
+  </div>
+</aside>
+
+<!-- Sticky slide indicator -->
+<nav class="slide-nav" aria-label="Navegação dos slides">
+  <a class="slide-nav-item" href="#hero" data-accent="#6B8E6F"><span class="slide-nav-label">01 — Hero</span><span class="slide-nav-dot"></span></a>
+  <a class="slide-nav-item" href="#stakes" data-accent="#6B8E6F"><span class="slide-nav-label">02 — Stakes</span><span class="slide-nav-dot"></span></a>
+  <a class="slide-nav-item" href="#risk" data-accent="#B23A3A"><span class="slide-nav-label">03 — Risco</span><span class="slide-nav-dot"></span></a>
+  <a class="slide-nav-item" href="#context" data-accent="#2F6B3C"><span class="slide-nav-label">04 — Contexto</span><span class="slide-nav-dot"></span></a>
+  <a class="slide-nav-item" href="#receita" data-accent="#B2873A"><span class="slide-nav-label">05 — Receita</span><span class="slide-nav-dot"></span></a>
+  <a class="slide-nav-item" href="#personas" data-accent="#4A6680"><span class="slide-nav-label">06 — Personas</span><span class="slide-nav-dot"></span></a>
+  <a class="slide-nav-item" href="#canais" data-accent="#6B8E6F"><span class="slide-nav-label">07 — Canais</span><span class="slide-nav-dot"></span></a>
+  <a class="slide-nav-item" href="#roadmap" data-accent="#6B8E6F"><span class="slide-nav-label">08 — Roadmap</span><span class="slide-nav-dot"></span></a>
+  <a class="slide-nav-item" href="#investimento" data-accent="#B2873A"><span class="slide-nav-label">09 — Investimento</span><span class="slide-nav-dot"></span></a>
+  <a class="slide-nav-item" href="#benchmark" data-accent="#2F6B3C"><span class="slide-nav-label">10 — Benchmark</span><span class="slide-nav-dot"></span></a>
+  <a class="slide-nav-item" href="#cta" data-accent="#C7E04F"><span class="slide-nav-label">11 — CTA</span><span class="slide-nav-dot"></span></a>
+</nav>
+
+<!-- ============================================ -->
+<!-- 01 — HERO -->
+<!-- ============================================ -->
+<header class="hero" id="hero">
+  <div class="hero-rule" aria-hidden="true"></div>
+
+  <div class="hero-top">
+    <div class="container hero-top-inner">
+      <div class="hero-presented">
+        <div class="hero-presented-label">Apresentado por</div>
+        <div class="wordmark">/PLAN</div>
+      </div>
+      <div class="hero-meta">
+        Maio · 2026<br>
+        Documento confidencial
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-center">
+    <div class="container">
+      <div class="hero-headline">
+        <div class="hero-eyebrow">Plano estratégico de marketing e crescimento</div>
+        <div class="hero-client-wrap">
+          <div class="hero-client-ghost" aria-hidden="true">BIOPARQUE</div>
+          <h1 class="hero-client">BIOPARQUE</h1>
+        </div>
+        <a href="https://www.google.com/maps?cid=4472736794146212191&hl=pt-BR" target="_blank" rel="noopener" class="hero-location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s-8-7.5-8-13a8 8 0 1 1 16 0c0 5.5-8 13-8 13z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Balneário Camboriú · Santa Catarina
+        </a>
+        <h2 class="hero-title">Antes de abrir o portão, <em>organizar o caminho.</em></h2>
+        <p class="hero-sub">Estruturar receita, posicionamento e aquisição — antes da abertura, não depois.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="container hero-bottom-inner">
+      <div class="footer-left">/PLAN · Consultoria estratégica</div>
+      <div class="footer-center">Confidencial · 2026</div>
+      <div class="footer-right">v2.0 — Estruturação</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================ -->
+<!-- 02 — STAKES -->
+<!-- ============================================ -->
+<section class="slide light" id="stakes">
+  <div class="container">
+    <div class="slide-meta">
+      <div>— O QUE ESTÁ EM JOGO</div>
+      <div class="slide-counter">02 <strong>/</strong> 11</div>
+    </div>
+    <div class="section-label reveal">01 — Antes do portão abrir</div>
+    <h2 class="action-headline reveal">Antes de abrir o portão, três números precisam estar fechados.</h2>
+    <p class="lead reveal">O equipamento existe. A operação está madura. O que ainda não foi resolvido é o que sustenta o caixa depois que a fita é cortada.</p>
+
+    <div class="stakes-grid reveal">
+      <div class="stake">
+        <svg class="stake-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19V5h14v14"/><path d="M5 12h14"/><path d="M16 8l3 4-3 4" stroke-linecap="round"/></svg>
+        <div class="stake-index">01 · Volume potencial</div>
+        <div class="stake-label">Visitantes / mês</div>
+        <div class="stake-number count scenario-driven" data-target="6–13" id="stake-volume">6–13<span class="stake-number-suffix">mil</span></div>
+        <div class="stake-unit">Cenário conservador → otimista</div>
+        <div class="stake-desc">Faixa entre cenários conservador (~6k/mês) e otimista (~13k/mês). O teto físico de capacidade é maior; o realista no ano 1 é ramp-up gradual.</div>
+      </div>
+      <div class="stake">
+        <svg class="stake-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="9" y1="4" x2="9" y2="6"/></svg>
+        <div class="stake-index">02 · Receita projetada</div>
+        <div class="stake-label">Faturamento mensal</div>
+        <div class="stake-number count scenario-driven" data-target="R$ 0,5–1,5" id="stake-revenue">R$ 0,5–1,5<span class="stake-number-suffix">mi</span></div>
+        <div class="stake-unit">Cenário conservador → otimista</div>
+        <div class="stake-desc">Ticket total R$ 75–115, combinando entrada e consumo médio. Faixa sustentável depois do ramp-up — o simulador deixa testar premissas.</div>
+      </div>
+      <div class="stake">
+        <svg class="stake-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12a10 10 0 0 1 20 0" stroke-linecap="round"/><line x1="20" y1="12" x2="22" y2="12" stroke-linecap="round"/></svg>
+        <div class="stake-index">03 · Janela até abertura</div>
+        <div class="stake-label">Dias de estruturação</div>
+        <div class="stake-number count" data-target="90–180">90–180</div>
+        <div class="stake-unit">Horizonte de preparação</div>
+        <div class="stake-desc">Tempo pra estruturar, construir audiência e ativar — antes de depender da bilheteria do dia 1.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 03 — RISK -->
+<!-- ============================================ -->
+<section class="slide dark" id="risk" style="--accent-current: var(--accent-warning);">
+  <div class="container">
+    <div class="slide-meta">
+      <div>— O RISCO REAL</div>
+      <div class="slide-counter">03 <strong>/</strong> 11</div>
+    </div>
+    <div class="risk-content">
+      <div class="risk-watermark" aria-hidden="true">02</div>
+      <div class="risk-quote-block">
+        <div class="pull-quote-rule"></div>
+        <div class="pull-quote-mark"></div>
+        <p class="pull-quote reveal">O risco não é ficar sem marketing.<br>É abrir <em>sem modelo.</em></p>
+        <p class="pull-quote-context reveal">BC tem demanda turística enorme — e uma fila de atrações brigando por ela. Quem entra sem posicionamento compete por preço. Quem entra com posicionamento, captura.</p>
+        <p class="pull-quote-attr reveal"><strong>Demanda não aparece sozinha.</strong> Captura-se.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 04 — CONTEXT BC -->
+<!-- ============================================ -->
+<section class="slide light" id="context" style="--accent-current: var(--accent-natural);">
+  <div class="container">
+    <div class="slide-meta">
+      <div>— CONTEXTO BALNEÁRIO CAMBORIÚ</div>
+      <div class="slide-counter">04 <strong>/</strong> 11</div>
+    </div>
+    <div class="section-label reveal">03 — O território</div>
+    <h2 class="action-headline reveal">A demanda já está na rua. Falta o caminho até <em>o portão.</em></h2>
+    <p class="lead reveal">O Bioparque entra num polo turístico consolidado, com fluxo de visitantes regional acima de 8 milhões/ano<sup style="font-size:0.6em; color:var(--accent-natural);">[1]</sup> e ecossistema de atrações já operando. O trabalho não é criar tráfego — é capturar o que já passa.</p>
+
+    <div class="context-grid">
+      <div class="reveal" style="display:flex; flex-direction:column; align-items:center; gap: var(--s-5);">
+        <div class="stat-ring">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(20,22,15,0.08)" stroke-width="2"/>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="var(--accent-natural)" stroke-width="2" stroke-dasharray="578" stroke-dashoffset="0" transform="rotate(-90 100 100)" opacity="0.85"/>
+            <circle cx="100" cy="100" r="78" fill="none" stroke="var(--border-paper-2)" stroke-width="1" stroke-dasharray="2 4"/>
+            <circle cx="100" cy="100" r="78" fill="none" stroke="var(--accent-natural)" stroke-width="3" stroke-dasharray="490" stroke-dashoffset="489.5" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+          </svg>
+          <div class="stat-ring-center">
+            <div class="stat-ring-num">0,1<span style="font-size:0.65em; color:var(--text-on-paper-muted);">%</span></div>
+            <div class="stat-ring-label">Da demanda regional<br>captura potencial</div>
+          </div>
+        </div>
+        <div class="ecosystem-strip">
+          <div class="ecosystem-label">— Ecossistema turístico próximo</div>
+          <div class="ecosystem-grid">
+            <div class="eco-row"><span class="eco-name">Beto Carrero World</span><span class="eco-dist">~50 km</span></div>
+            <div class="eco-row"><span class="eco-name">Unipraias</span><span class="eco-dist">~5 km</span></div>
+            <div class="eco-row"><span class="eco-name">Praia Central de BC</span><span class="eco-dist">no centro</span></div>
+            <div class="eco-row"><span class="eco-name">Cristo Luz</span><span class="eco-dist">~3 km</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="context-indicators reveal">
+          <div class="context-card">
+            <div class="context-card-title">Alto fluxo</div>
+            <div class="context-card-desc">Turismo nacional e internacional ativo o ano todo.</div>
+          </div>
+          <div class="context-card">
+            <div class="context-card-title">Famílias e grupos</div>
+            <div class="context-card-desc">Perfil dominante alinhado ao produto.</div>
+          </div>
+          <div class="context-card">
+            <div class="context-card-title">Ecossistema consolidado</div>
+            <div class="context-card-desc">Praia, Unipraias, parques e eventos já operam em rede.</div>
+          </div>
+          <div class="context-card">
+            <div class="context-card-title">Integração regional</div>
+            <div class="context-card-desc">Itajaí, BC e Navegantes funcionam como malha única.</div>
+          </div>
+        </div>
+
+        <div class="context-position reveal">
+          <div class="context-position-eyebrow">Posicionamento de partida</div>
+          <div class="context-position-text">Produto complementar que captura demanda ativa e opera o ano todo — contra a sazonalidade praiana.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 05 — RECEITA -->
+<!-- ============================================ -->
+<section class="slide light" id="receita" style="--accent-current: var(--accent-revenue);">
+  <div class="container">
+    <div class="slide-meta">
+      <div>— MODELO DE RECEITA</div>
+      <div class="slide-counter">05 <strong>/</strong> 11</div>
+    </div>
+    <div class="section-label reveal">04 — Como o caixa se sustenta</div>
+    <h2 class="action-headline reveal">Ingresso não sustenta parque. <em>Quatro pilares</em> sustentam.</h2>
+    <p class="lead reveal">Bilheteria gera volume. Recorrência gera previsibilidade. Margem alta gera lucro. Complementar gera ticket. Faltando um, o caixa fica torto.</p>
+
+    <div class="receita-grid">
+      <div class="calculator reveal">
+        <div class="calc-header">
+          <div class="calc-title">Simule o cenário</div>
+          <div class="scenario-pills">
+            <button class="scenario-pill" data-scenario="conservador">Conservador</button>
+            <button class="scenario-pill active" data-scenario="base">Base</button>
+            <button class="scenario-pill" data-scenario="otimista">Otimista</button>
+          </div>
+        </div>
+        <div class="calc-sliders">
+          <div class="slider-group">
+            <label>Visitantes / dia <span class="slider-value" id="vis-value">375</span></label>
+            <input type="range" id="visitors" min="200" max="500" step="25" value="375">
+          </div>
+          <div class="slider-group">
+            <label>Ticket total <span class="slider-value" id="ticket-value">R$ 100</span></label>
+            <input type="range" id="ticket" min="60" max="120" step="5" value="100">
+          </div>
+          <div class="slider-group">
+            <label>Conversão em passe <span class="slider-value" id="passe-value">8%</span></label>
+            <input type="range" id="passe" min="2" max="15" step="1" value="8">
+          </div>
+        </div>
+        <div class="calc-output">
+          <div class="output-main">
+            <div class="output-label">Receita mensal projetada</div>
+            <div class="output-value" id="receita-total">R$ 1,12 mi</div>
+          </div>
+          <div class="output-secondary">
+            <div class="output-label">Visitantes / mês</div>
+            <div class="output-value" id="visitantes-mes">11.250</div>
+          </div>
+          <div class="output-secondary">
+            <div class="output-label">Ticket médio</div>
+            <div class="output-value" id="ticket-medio">R$ 100</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars-wrap reveal">
+        <div id="donut-chart"></div>
+        <div class="pillars-list">
+          <div class="pillar active" data-pillar="0">
+            <div class="pillar-num">PILAR 01</div>
+            <div class="pillar-name">Bilheteria</div>
+            <div class="pillar-share">50%</div>
+            <div class="pillar-detail">Receita imediata. Volume diário, alavancada por canal pago e trade.</div>
+          </div>
+          <div class="pillar" data-pillar="1">
+            <div class="pillar-num">PILAR 02</div>
+            <div class="pillar-name">Recorrência</div>
+            <div class="pillar-share">15%</div>
+            <div class="pillar-detail">Passe anual e mensal. O que segura o caixa quando a alta temporada acaba.</div>
+          </div>
+          <div class="pillar" data-pillar="2">
+            <div class="pillar-num">PILAR 03</div>
+            <div class="pillar-name">Margem alta</div>
+            <div class="pillar-share">20%</div>
+            <div class="pillar-detail">Eventos privados, corporativo, experiências premium. Ticket maior, margem maior, dependência de volume menor.</div>
+          </div>
+          <div class="pillar" data-pillar="3">
+            <div class="pillar-num">PILAR 04</div>
+            <div class="pillar-name">Complementar</div>
+            <div class="pillar-share">15%</div>
+            <div class="pillar-detail">Alimentação, loja, fotografia, merchandising. Aumenta ticket por visita.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="receita-anchor reveal">Bilheteria sozinha é teto baixo.</p>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 06 — PERSONAS -->
+<!-- ============================================ -->
+<section class="slide light" id="personas" style="--accent-current: var(--accent-people);">
+  <div class="container">
+    <div class="slide-meta">
+      <div>— PÚBLICO ESTRATÉGICO</div>
+      <div class="slide-counter">06 <strong>/</strong> 11</div>
+    </div>
+    <div class="section-label reveal">05 — Cinco caminhos de aquisição</div>
+    <h2 class="action-headline reveal">Cinco públicos. <em>Cinco caminhos</em> de aquisição.</h2>
+    <p class="lead reveal">Marketing genérico fala com ninguém. A estratégia parte de saber quem entra, por qual motivo, quanto paga e por qual canal descobre o parque.</p>
+
+    <div class="persona-tabs reveal">
+      <button class="persona-tab active" data-persona="0">Turista nacional</button>
+      <button class="persona-tab" data-persona="1">Turista internacional</button>
+      <button class="persona-tab" data-persona="2">Morador BC e região</button>
+      <button class="persona-tab" data-persona="3">Grupo escolar</button>
+      <button class="persona-tab" data-persona="4">Corporativo / eventos</button>
+    </div>
+
+    <div class="persona-panel reveal" id="persona-panel"></div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 07 — CANAIS -->
+<!-- ============================================ -->
+<section class="slide light" id="canais">
+  <div class="container">
+    <div class="slide-meta">
+      <div>— CANAIS PRIORIZADOS</div>
+      <div class="slide-counter">07 <strong>/</strong> 11</div>
+    </div>
+    <div class="section-label reveal">06 — A sequência de ativação</div>
+    <h2 class="action-headline reveal">Poucos canais. Alto impacto. <em>Sequência clara.</em></h2>
+    <p class="lead reveal">Não vamos ativar tudo de uma vez. Cada canal entra em uma fase do funil — e na ordem que move receita, não a que parece bonita no plano.</p>
+
+    <div class="channel-toggle reveal">
+      <button class="active" data-funnel="atracao">Atração</button>
+      <button data-funnel="conversao">Conversão</button>
+      <button data-funnel="retencao">Retenção</button>
+    </div>
+
+    <div class="channels-chart reveal" id="channels-chart"></div>
+
+    <div class="channel-insight reveal">Trade não é ativação — é distribuição.</div>
+    <div class="chart-note reveal">Pontuação relativa de impacto por canal, escala 0–100, calibrada com o contexto turístico de BC. Trade aparece com peso alto nas três fases por ser canal estruturado pra capturar demanda já ativa.</div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 08 — ROADMAP -->
+<!-- ============================================ -->
+<section class="slide light" id="roadmap">
+  <div class="container">
+    <div class="slide-meta">
+      <div>— ROADMAP DE EXECUÇÃO</div>
+      <div class="slide-counter">08 <strong>/</strong> 11</div>
+    </div>
+    <div class="section-label reveal">07 — Cinco meses até o portão</div>
+    <h2 class="action-headline reveal">Cinco meses. Quatro fases. <em>Um portão.</em></h2>
+    <p class="lead reveal">Cronograma compatível com a janela de 90 a 180 dias até a abertura. Cada fase entrega um marco concreto e uma decisão tomada com o decisor.</p>
+
+    <div class="roadmap reveal">
+      <div class="roadmap-line"></div>
+      <div class="roadmap-progress"></div>
+      <div class="roadmap-stages">
+        <div class="stage">
+          <div class="stage-marker"></div>
+          <div class="stage-label">Fase 1 · 45 dias</div>
+          <div class="stage-title">Diagnóstico</div>
+          <div class="stage-dates">19/MAI → 03/JUL</div>
+          <div class="stage-deliverable">Modelo de receita decidido. ICP fechado. Posicionamento e canais priorizados.</div>
+          <div class="stage-kpis">
+            <div class="stage-kpi-label">— Entregas mensuráveis</div>
+            <div class="stage-kpi">2 cenários financeiros validados</div>
+            <div class="stage-kpi">5 personas-alvo documentadas</div>
+            <div class="stage-kpi">Top 3 canais priorizados com racional</div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-marker"></div>
+          <div class="stage-label">Fase 2 · 60 dias</div>
+          <div class="stage-title">Arquitetura</div>
+          <div class="stage-dates">07/JUL → 05/SET</div>
+          <div class="stage-deliverable">Plano completo, roadmap detalhado, KPIs definidos.</div>
+          <div class="stage-kpis">
+            <div class="stage-kpi-label">— Entregas mensuráveis</div>
+            <div class="stage-kpi">Plano de marketing 12 meses pós-abertura</div>
+            <div class="stage-kpi">Calendário de ativações + verba alocada</div>
+            <div class="stage-kpi">Dashboard de KPIs (CAC, conversão, ticket)</div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-marker"></div>
+          <div class="stage-label">Fase 3 · ~60 dias</div>
+          <div class="stage-title">Pré-abertura</div>
+          <div class="stage-dates">08/SET → 31/OUT</div>
+          <div class="stage-deliverable">Audiência construída. Canais ativos. Primeiras vendas antes da fita.</div>
+          <div class="stage-kpis">
+            <div class="stage-kpi-label">— Entregas mensuráveis</div>
+            <div class="stage-kpi">Base de leads pré-cadastrados</div>
+            <div class="stage-kpi">3 parcerias trade fechadas</div>
+            <div class="stage-kpi">Primeiras vendas registradas</div>
+          </div>
+        </div>
+        <div class="stage opening">
+          <div class="stage-marker"></div>
+          <div class="stage-label">Marco</div>
+          <div class="stage-title">Abertura</div>
+          <div class="stage-dates">NOV / 2026</div>
+          <div class="stage-deliverable">Portão abre com máquina rodando, não improvisada.</div>
+          <div class="stage-kpis">
+            <div class="stage-kpi-label">— Estado de prontidão</div>
+            <div class="stage-kpi">Audiência ativa em 3 canais</div>
+            <div class="stage-kpi">Time interno treinado nos KPIs</div>
+            <div class="stage-kpi">Plano de medição rodando dia 1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-governance reveal">
+      <div class="gov-label">— Governança</div>
+      <div>
+        <div class="gov-item-label">Cadência de reunião</div>
+        <div class="gov-item-value">Quinzenal · 1h</div>
+        <div class="gov-item-desc">Status, decisões pendentes, próximos marcos. Pauta enviada 24h antes.</div>
+      </div>
+      <div>
+        <div class="gov-item-label">Acompanhamento</div>
+        <div class="gov-item-value">Espaço compartilhado /PLAN</div>
+        <div class="gov-item-desc">Documentos vivos, planilha de cenários, dashboard de progresso por fase.</div>
+      </div>
+      <div>
+        <div class="gov-item-label">Ponto de saída</div>
+        <div class="gov-item-value">Final de cada fase</div>
+        <div class="gov-item-desc">Entregáveis aprovados antes de avançar. Decisão de continuidade fica com o cliente.</div>
+      </div>
+    </div>
+
+    <div class="roadmap-tagline reveal">Estruturar antes. Escalar depois.</div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 09 — INVESTIMENTO -->
+<!-- ============================================ -->
+<section class="slide light" id="investimento" style="--accent-current: var(--accent-revenue);">
+  <div class="container">
+    <div class="slide-meta">
+      <div>— INVESTIMENTO</div>
+      <div class="slide-counter">09 <strong>/</strong> 11</div>
+    </div>
+    <div class="section-label reveal">08 — O que decide o resto</div>
+    <h2 class="action-headline reveal">A estruturação custa <em>menos de uma quinzena</em> de receita projetada.</h2>
+    <p class="lead reveal">R$ 90 mil define se a receita mensal de R$ 700 mil a R$ 1,4 mi acontece — ou fica no papel. É o investimento que decide o resto.</p>
+
+    <div class="invest-grid">
+      <div class="reveal">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fase</th><th>Duração</th><th>Investimento</th><th>Condições</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-phase">Fase 1 — Diagnóstico</td>
+              <td class="col-duration">45 dias</td>
+              <td class="col-value">R$ 38.000</td>
+              <td class="col-conditions">30% sinal · 40% intermediário · 30% entrega</td>
+            </tr>
+            <tr>
+              <td class="col-phase">Fase 2 — Arquitetura</td>
+              <td class="col-duration">60 dias</td>
+              <td class="col-value">R$ 52.000</td>
+              <td class="col-conditions">30% sinal · 40% intermediário · 30% entrega</td>
+            </tr>
+            <tr class="optional">
+              <td class="col-phase">Fase 3 — Coordenação<span>opcional</span></td>
+              <td class="col-duration">Mensal · mín. 6 meses</td>
+              <td class="col-value">R$ 12.000<span style="font-size:11px; color:var(--text-on-paper-faint); margin-left:4px;">/mês</span></td>
+              <td class="col-conditions">Decisão tomada na entrega da Fase 2</td>
+            </tr>
+            <tr class="total">
+              <td class="col-phase">Estruturação total</td>
+              <td class="col-duration"></td>
+              <td class="col-value" id="total-value">R$ 90.000</td>
+              <td class="col-conditions"></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="invest-toggle">
+          <span>Incluir Fase 3 (6 meses)</span>
+          <div class="toggle-switch" id="phase3-toggle"></div>
+        </div>
+      </div>
+
+      <div class="invest-comparison reveal">
+        <div class="invest-comparison-title">— Em escala</div>
+        <div class="invest-bar-row">
+          <div class="invest-bar-label">
+            <span class="invest-bar-name">Receita mensal (cenário atual)</span>
+            <span class="invest-bar-value scenario-driven" id="invest-rev-value">R$ 836 mil</span>
+          </div>
+          <div class="invest-bar-track">
+            <div class="invest-bar-fill soft" style="width: 100%;"></div>
+          </div>
+        </div>
+        <div class="invest-bar-row">
+          <div class="invest-bar-label">
+            <span class="invest-bar-name">Estruturação /PLAN</span>
+            <span class="invest-bar-value" id="invest-bar-value">R$ 90 mil</span>
+          </div>
+          <div class="invest-bar-track">
+            <div class="invest-bar-fill" id="invest-bar-fill" style="width: 8%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-perspective reveal">
+      <div class="invest-perspective-anchor scenario-driven" id="invest-perspective"><strong>R$ 90.000 = 6% a 13%</strong> de uma única receita mensal projetada.</div>
+      <div class="invest-perspective-desc">A diferença entre operar com base estratégica e operar no escuro pode ser a diferença entre margem e fio.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 10 — BENCHMARK -->
+<!-- ============================================ -->
+<section class="slide light" id="benchmark">
+  <div class="container">
+    <div class="slide-meta">
+      <div>— BENCHMARK DE MERCADO</div>
+      <div class="slide-counter">10 <strong>/</strong> 11</div>
+    </div>
+    <div class="section-label reveal">09 — A referência existe</div>
+    <h2 class="action-headline reveal">O mercado já provou o tamanho. Falta <em>o ângulo</em> do Bioparque.</h2>
+    <p class="lead reveal">Parques de natureza e fauna no Brasil têm volumes, tickets e modelos validados. Cada um achou um posicionamento. O do Bioparque está sendo desenhado.</p>
+
+    <div class="benchmark-grid reveal">
+      <div class="bm-card">
+        <div class="bm-card-header"><div class="bm-flag">SC</div><div class="bm-name">Beto Carrero<br>World</div></div>
+        <div class="bm-stats">
+          <div class="bm-stat"><span class="bm-stat-value">2 mi+</span><span class="bm-stat-label">visitantes/ano</span></div>
+          <div class="bm-stat"><span class="bm-stat-value">R$ 220</span><span class="bm-stat-label">ticket médio</span></div>
+        </div>
+        <div class="bm-tag">Maior parque temático da AL · 50 km do Bioparque</div>
+      </div>
+      <div class="bm-card">
+        <div class="bm-card-header"><div class="bm-flag">PR</div><div class="bm-name">Parque das Aves<br>Foz do Iguaçu</div></div>
+        <div class="bm-stats">
+          <div class="bm-stat"><span class="bm-stat-value">800k+</span><span class="bm-stat-label">visitantes/ano</span></div>
+          <div class="bm-stat"><span class="bm-stat-value">R$ 95</span><span class="bm-stat-label">ticket entrada</span></div>
+        </div>
+        <div class="bm-tag">Imersão em fauna · Educação ambiental</div>
+      </div>
+      <div class="bm-card featured">
+        <div class="bm-card-header"><div class="bm-flag">RJ</div><div class="bm-name">BioParque<br>do Rio</div></div>
+        <div class="bm-stats">
+          <div class="bm-stat"><span class="bm-stat-value">1,2 mi</span><span class="bm-stat-label">visitantes/ano</span></div>
+          <div class="bm-stat"><span class="bm-stat-value">R$ 70</span><span class="bm-stat-label">ticket entrada</span></div>
+        </div>
+        <div class="bm-tag">Modelo conceito · Mesmo nome, posicionamento educativo</div>
+      </div>
+      <div class="bm-card">
+        <div class="bm-card-header"><div class="bm-flag">SC</div><div class="bm-name">Zoo Pomerode<br>+ Unipraias</div></div>
+        <div class="bm-stats">
+          <div class="bm-stat"><span class="bm-stat-value">600k</span><span class="bm-stat-label">combinados/ano</span></div>
+          <div class="bm-stat"><span class="bm-stat-value">R$ 80</span><span class="bm-stat-label">ticket médio</span></div>
+        </div>
+        <div class="bm-tag">Atrações regionais · Concorrência direta de share</div>
+      </div>
+    </div>
+
+    <div class="bubble-chart reveal" id="bubble-chart">
+      <div class="bubble-tip" id="bubble-tip" role="tooltip" aria-hidden="true"></div>
+    </div>
+
+    <div class="benchmark-context reveal">
+      <div class="bm-context-row">
+        <div class="bm-context-num count" data-target="8 mi">8 mi<span style="font-size:0.4em; vertical-align:0.7em; color:var(--text-on-paper-muted); margin-left:0.15em;">+</span></div>
+        <div class="bm-context-label">Visitantes/ano estimados em BC e entorno<sup style="color:var(--accent-natural);">[1]</sup></div>
+        <div class="bm-context-desc">Faixa estimada considerando turismo nacional + internacional. Calibragem com dados oficiais do cliente é parte do escopo de diagnóstico.</div>
+      </div>
+      <div class="bm-context-row">
+        <div class="bm-context-num count" data-target="11k">11k</div>
+        <div class="bm-context-label">Meta mensal projetada (cenário base)</div>
+        <div class="bm-context-desc">~0,15% do fluxo regional estimado. Razoável — desde que o caminho esteja organizado.</div>
+      </div>
+      <div class="bm-context-row">
+        <div class="bm-context-num count" data-target="2-3×">2–3×</div>
+        <div class="bm-context-label">Receita por visitante: modelo estruturado vs. só ingresso<sup style="color:var(--accent-natural);">[2]</sup></div>
+        <div class="bm-context-desc">Combinar bilheteria + recorrência + margem alta + complementar tende a gerar 2 a 3× a receita por visitante vs. operar só ingresso.</div>
+      </div>
+    </div>
+
+    <p class="benchmark-note reveal"><strong>Fontes:</strong> [1] estimativas a partir de dados públicos Embratur/Setur-SC e relatórios regionais — fluxo turístico inclui hospedagem + day-trip; valores reais devem ser calibrados com o cliente na Fase 1 (diagnóstico). [2] benchmarking interno /PLAN baseado em casos de parques temáticos e zoológicos brasileiros — variação depende de mix de produto e maturidade operacional. Visitantes/ticket dos comparáveis vêm de comunicação institucional dos próprios parques.</p>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 11 — CTA -->
+<!-- ============================================ -->
+<section class="slide dark" id="cta" style="--accent-current: var(--accent-action);">
+  <div class="container">
+    <div class="slide-meta">
+      <div>— PRÓXIMOS PASSOS</div>
+      <div class="slide-counter">11 <strong>/</strong> 11</div>
+    </div>
+    <div class="cta-content">
+      <svg class="cta-portal" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M20 75 L20 30 Q20 10 60 10 Q100 10 100 30 L100 75" stroke-linecap="round"/>
+        <line x1="0" y1="40" x2="115" y2="40" stroke-dasharray="2 4"/>
+        <path d="M115 40 L108 35 M115 40 L108 45" stroke-linecap="round"/>
+      </svg>
+
+      <div class="section-label reveal">10 — A próxima conversa</div>
+      <h2 class="action-headline reveal" style="color: var(--text-on-dark-strong);">A proposta está completa. Falta calibrar com <em>o que só você tem.</em></h2>
+      <p class="lead reveal">A próxima conversa não é sobre venda. É sobre fechar o diagnóstico com cinco informações que mudam o desenho do plano.</p>
+
+      <p class="cta-anchor reveal">Não é sobre venda. É sobre calibragem.</p>
+
+      <div class="faq-block reveal">
+        <div class="faq-label">— Antes da próxima conversa</div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <div class="faq-q">Posso fazer só a Fase 1 e decidir depois?</div>
+            <div class="faq-a">Sim. Cada fase é um ponto de saída natural. A Fase 1 entrega diagnóstico fechado e modelo de receita validado — base suficiente pra você decidir se faz sentido seguir.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">E se já tiver time de marketing interno?</div>
+            <div class="faq-a">Melhor. A /PLAN organiza a estratégia, define KPIs e o time interno executa o dia a dia. A consultoria não substitui — direciona.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Quanto tempo entre o sinal e o início?</div>
+            <div class="faq-a">Em até 7 dias úteis após assinatura. Primeira reunião de imersão na semana seguinte, com pauta enviada com antecedência.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Quem conduz no dia a dia?</div>
+            <div class="faq-a">Diego direto, em todas as reuniões e entregas estratégicas. Especialistas pontuais (dado, design, mídia) entram quando o escopo pede — sempre coordenados pela /PLAN.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="checklist reveal">
+        <div class="checklist-item"><div class="checklist-num">[01]</div><div class="checklist-text">Investimento já realizado no equipamento físico</div></div>
+        <div class="checklist-item"><div class="checklist-num">[02]</div><div class="checklist-text">Capital disponível pra estruturação inicial (CAPEX + OPEX dos primeiros meses)</div></div>
+        <div class="checklist-item"><div class="checklist-num">[03]</div><div class="checklist-text">Time interno de marketing/comercial — existe? quem executa?</div></div>
+        <div class="checklist-item"><div class="checklist-num">[04]</div><div class="checklist-text">Composição do equipamento (animais, biomas, infraestrutura, área construída)</div></div>
+        <div class="checklist-item"><div class="checklist-num">[05]</div><div class="checklist-text">Concorrentes e referências que vocês admiram</div></div>
+      </div>
+
+      <div class="cta-actions reveal">
+        <a href="mailto:cadeodiego@gmail.com?subject=Bioparque%20%C2%B7%20Reuni%C3%A3o%20de%20alinhamento" class="cta-button">
+          Marcar reunião de alinhamento
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="cta-secondary">Ou responda direto pelo canal de origem dessa conversa.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- FOOTER -->
+<!-- ============================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="wordmark">/PLAN</div>
+        <div class="footer-tagline">Estratégia que organiza o caminho antes de acelerar a comunicação.</div>
+      </div>
+      <div class="footer-contact">
+        Diego Oliveira<br>
+        <a href="mailto:cadeodiego@gmail.com">cadeodiego@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 /PLAN — Plano Agência</div>
+      <div>Confidencial · Bioparque · v2.0</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// === REVEAL ON SCROLL ===
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// === CALCULADORA ===
+const visEl = document.getElementById('visitors');
+const ticketEl = document.getElementById('ticket');
+const passeEl = document.getElementById('passe');
+const visValue = document.getElementById('vis-value');
+const ticketValue = document.getElementById('ticket-value');
+const passeValue = document.getElementById('passe-value');
+const receitaTotal = document.getElementById('receita-total');
+const visMes = document.getElementById('visitantes-mes');
+const ticketMedio = document.getElementById('ticket-medio');
+
+function formatBR(n) { return new Intl.NumberFormat('pt-BR').format(n); }
+function formatMoney(n) {
+  if (n >= 1e6) return 'R$ ' + (n/1e6).toFixed(2).replace('.', ',') + ' mi';
+  if (n >= 1e3) return 'R$ ' + (n/1e3).toFixed(0) + 'k';
+  return 'R$ ' + formatBR(n);
+}
+
+function updateCalc() {
+  const visitDay = +visEl.value;
+  const ticket = +ticketEl.value;
+  const passe = +passeEl.value;
+  const visitMonth = visitDay * 30;
+  const baseRev = visitMonth * ticket;
+  const passeRev = visitMonth * (passe/100) * ticket * 0.6;
+  const total = baseRev + passeRev;
+
+  visValue.textContent = visitDay;
+  ticketValue.textContent = 'R$ ' + ticket;
+  passeValue.textContent = passe + '%';
+  receitaTotal.textContent = formatMoney(total);
+  visMes.textContent = formatBR(visitMonth);
+  ticketMedio.textContent = 'R$ ' + ticket;
+
+  if (window.donutChart) {
+    try {
+      window.donutChart.updateOptions({
+        plotOptions: { pie: { donut: { labels: {
+          value: { formatter: () => formatMoney(total) },
+          total: { formatter: () => formatMoney(total) }
+        } } } }
+      }, false, false);
+    } catch(_) {}
+  }
+}
+[visEl, ticketEl, passeEl].forEach(el => el.addEventListener('input', updateCalc));
+
+const scenarios = {
+  conservador: { visitors: 250, ticket: 80, passe: 5 },
+  base:        { visitors: 375, ticket: 100, passe: 8 },
+  otimista:    { visitors: 475, ticket: 115, passe: 12 }
+};
+document.querySelectorAll('.scenario-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.scenario-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const s = scenarios[btn.dataset.scenario];
+    visEl.value = s.visitors; ticketEl.value = s.ticket; passeEl.value = s.passe;
+    updateCalc();
+  });
+});
+
+// === DONUT CHART (Receita) — exposto pra sync com calculadora ===
+let donutChart = null;
+window.addEventListener('load', () => {
+  donutChart = new ApexCharts(document.querySelector("#donut-chart"), {
+    chart: { type: 'donut', height: 320, fontFamily: 'Inter, sans-serif', animations: { enabled: true, speed: 800 } },
+    series: [50, 15, 20, 15],
+    labels: ['Bilheteria', 'Recorrência', 'Margem alta', 'Complementar'],
+    colors: ['#B2873A', '#6B8E6F', '#8FA88A', '#5A6E5A'],
+    plotOptions: {
+      pie: {
+        donut: {
+          size: '72%',
+          labels: {
+            show: true,
+            name: { show: true, fontSize: '10px', fontFamily: 'JetBrains Mono, monospace', color: '#5A5F52', offsetY: 18, formatter: () => 'RECEITA MENSAL' },
+            value: { show: true, fontSize: '28px', fontFamily: 'Inter, sans-serif', fontWeight: 600, color: '#14160F', offsetY: -12, formatter: () => (document.getElementById('receita-total') || {textContent: 'R$ 1,12 mi'}).textContent },
+            total: { show: true, showAlways: true, label: 'RECEITA MENSAL', fontSize: '10px', fontFamily: 'JetBrains Mono, monospace', color: '#5A5F52', formatter: () => (document.getElementById('receita-total') || {textContent: 'R$ 1,12 mi'}).textContent }
+          }
+        }
+      }
+    },
+    stroke: { width: 2, colors: ['#F4F1EA'] },
+    legend: { show: false },
+    dataLabels: { enabled: false },
+    tooltip: {
+      custom: ({ series, seriesIndex, w }) => {
+        const label = w.config.labels[seriesIndex];
+        const value = series[seriesIndex];
+        return `<div style="background:#11150F; color:#F2EFE6; padding:10px 14px; border:1px solid rgba(242,239,230,0.16); font-family:Inter; font-size:12px;"><div style="text-transform:uppercase; letter-spacing:0.14em; font-size:10px; color:#8B948A; margin-bottom:4px;">${label}</div><div style="font-family:'JetBrains Mono', monospace; font-weight:500;">${value}% da receita</div></div>`;
+      }
+    }
+  });
+  donutChart.render();
+  window.donutChart = donutChart;
+
+  // === BAR CHART CANAIS ===
+  const channelData = {
+    atracao:    [{name:'Trade turístico', score:90, why:'Distribuição estruturada da demanda já ativa em BC.'}, {name:'Mídia paga (Meta + Google)', score:75, why:'Captura de intenção em viagens com segmentação geo.'}, {name:'Redes sociais orgânicas', score:55, why:'Construção de marca e prova social pré-abertura.'}, {name:'Influência regional', score:60, why:'Voz local consolidada em SC e PR.'}, {name:'PR / imprensa', score:40, why:'Narrativa institucional em mídias de turismo.'}],
+    conversao:  [{name:'Trade turístico', score:85, why:'Vendas casadas com hospedagem e roteiros prontos.'}, {name:'Site + checkout', score:80, why:'Compra direta com data marcada.'}, {name:'Mídia paga retargeting', score:70, why:'Recuperação de quem visitou e não comprou.'}, {name:'Email transacional', score:35, why:'Confirmação e upsell de passes/eventos.'}, {name:'WhatsApp comercial', score:55, why:'Atendimento humano pra grupos e corporativo.'}],
+    retencao:   [{name:'Passe anual / mensal', score:88, why:'Recorrência direta via produto, não via canal.'}, {name:'Email pós-visita', score:60, why:'Reativação por temáticas sazonais.'}, {name:'Comunidade em redes', score:50, why:'Conteúdo de bastidor, eventos exclusivos.'}, {name:'Programa indicação', score:45, why:'Aproveitamento da satisfação pós-visita.'}, {name:'Trade fidelizado', score:65, why:'Revenda recorrente em pacotes-padrão.'}]
+  };
+  let currentFunnel = 'atracao';
+  let chartCanais;
+  function renderCanais() {
+    const data = channelData[currentFunnel];
+    if (chartCanais) {
+      chartCanais.updateOptions({ series: [{ data: data.map(d => d.score) }], xaxis: { categories: data.map(d => d.name) } });
+      return;
+    }
+    chartCanais = new ApexCharts(document.querySelector('#channels-chart'), {
+      chart: { type: 'bar', height: 440, fontFamily: 'Inter, sans-serif', toolbar: { show: false }, animations: { enabled: true, speed: 700, easing: 'easeinout' }, background: 'transparent' },
+      series: [{ name: 'Impacto', data: data.map(d => d.score) }],
+      plotOptions: { bar: { horizontal: true, barHeight: '52%', borderRadius: 0, dataLabels: { position: 'top' } } },
+      colors: ['#6B8E6F'],
+      dataLabels: {
+        enabled: true,
+        offsetX: 8,
+        style: { fontSize: '11px', fontFamily: 'JetBrains Mono, monospace', fontWeight: 500, colors: ['#14160F'] },
+        formatter: v => v
+      },
+      xaxis: { categories: data.map(d => d.name), max: 100, axisBorder: { show: false }, axisTicks: { show: false }, labels: { show: false } },
+      yaxis: { labels: { maxWidth: 240, style: { fontSize: '12px', fontFamily: 'Inter, sans-serif', colors: ['#14160F'] } } },
+      grid: { show: false, padding: { left: 20, right: 30 } },
+      tooltip: {
+        custom: ({ series, seriesIndex, dataPointIndex }) => {
+          const d = data[dataPointIndex];
+          return `<div style="background:#11150F; color:#F2EFE6; padding:12px 14px; border:1px solid rgba(242,239,230,0.16); font-family:Inter; font-size:12px; max-width:260px;"><div style="text-transform:uppercase; letter-spacing:0.14em; font-size:10px; color:#8B948A; margin-bottom:6px;">${d.name}</div><div style="font-family:'JetBrains Mono', monospace; font-size:14px; font-weight:500; margin-bottom:8px;">Score ${d.score}/100</div><div style="font-size:12px; color:rgba(242,239,230,0.7); line-height:1.5;">${d.why}</div></div>`;
+        }
+      }
+    });
+    chartCanais.render();
+  }
+  renderCanais();
+  document.querySelectorAll('.channel-toggle button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.channel-toggle button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      currentFunnel = b.dataset.funnel;
+      renderCanais();
+    });
+  });
+
+  // === BUBBLE CHART BENCHMARK — D3 v7 custom (Tufte editorial) ===
+  renderBenchmarkBubble();
+});
+
+function renderBenchmarkBubble() {
+  const data = [
+    { id: 'beto',    name: 'Beto Carrero',         visitors: 2_000_000, ticket: 220, hero: false, anchor: 'left'  },
+    { id: 'aves',    name: 'Parque das Aves',      visitors:   800_000, ticket:  95, hero: false, anchor: 'right' },
+    { id: 'biorj',   name: 'BioParque do Rio',     visitors: 1_200_000, ticket:  70, hero: false, anchor: 'right' },
+    { id: 'pomero',  name: 'Zoo Pomerode + Unipraias', visitors: 600_000, ticket: 80, hero: false, anchor: 'left'  },
+    { id: 'biobc',   name: 'Bioparque BC',         visitors:   140_000, ticket: 100, hero: true,  anchor: 'right' }
+  ];
+
+  const root = document.getElementById('bubble-chart');
+  const tip  = document.getElementById('bubble-tip');
+  if (!root || typeof d3 === 'undefined') return;
+
+  const W = 1100, H = 460;
+  const margin = { top: 28, right: 96, bottom: 56, left: 100 };
+  const innerW = W - margin.left - margin.right;
+  const innerH = H - margin.top - margin.bottom;
+
+  root.querySelectorAll('svg').forEach(n => n.remove());
+
+  const svg = d3.select(root)
+    .insert('svg', ':first-child')
+    .attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('preserveAspectRatio', 'xMidYMid meet')
+    .attr('role', 'img')
+    .attr('aria-label', 'Benchmark de parques: visitantes anuais por ticket médio.');
+
+  const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+  const x = d3.scaleLog().domain([100_000, 5_000_000]).range([0, innerW]);
+  const y = d3.scaleLinear().domain([50, 250]).range([innerH, 0]).nice();
+
+  const rawSize = d => Math.sqrt(d.visitors * d.ticket);
+  const sizeExt = d3.extent(data, rawSize);
+  const r = d3.scaleSqrt().domain(sizeExt).range([14, 60]);
+
+  const xTicks = [100_000, 250_000, 500_000, 1_000_000, 2_000_000, 5_000_000];
+  const yTicks = [50, 100, 150, 200, 250];
+  const fmtX = v => v >= 1_000_000 ? `${(v/1_000_000).toString().replace('.0','')}mi` : `${v/1000}k`;
+  const fmtY = v => `R$ ${v}`;
+
+  const grid = g.append('g').attr('class', 'grid');
+  grid.append('g').selectAll('line').data(xTicks).enter().append('line')
+    .attr('x1', d => x(d)).attr('x2', d => x(d))
+    .attr('y1', 0).attr('y2', innerH);
+  grid.append('g').selectAll('line').data(yTicks).enter().append('line')
+    .attr('x1', 0).attr('x2', innerW)
+    .attr('y1', d => y(d)).attr('y2', d => y(d));
+
+  const xAxis = d3.axisBottom(x).tickValues(xTicks).tickFormat(fmtX).tickSize(0).tickPadding(10);
+  const yAxis = d3.axisLeft(y).tickValues(yTicks).tickFormat(fmtY).tickSize(0).tickPadding(10);
+
+  g.append('g').attr('class', 'axis x-axis')
+    .attr('transform', `translate(0,${innerH})`).call(xAxis)
+    .call(s => s.select('.domain').attr('stroke', 'rgba(20,22,15,0.22)'));
+  g.append('g').attr('class', 'axis y-axis').call(yAxis)
+    .call(s => s.select('.domain').remove());
+
+  g.append('text').attr('class', 'axis-title')
+    .attr('x', innerW).attr('y', innerH + 42).attr('text-anchor', 'end')
+    .text('Visitantes/ano');
+  g.append('text').attr('class', 'axis-title')
+    .attr('transform', `translate(-78,${innerH/2}) rotate(-90)`)
+    .attr('text-anchor', 'middle')
+    .text('Ticket médio (R$)');
+
+  const xThreshold = x(1_000_000);
+  g.append('line').attr('class', 'threshold-line')
+    .attr('x1', xThreshold).attr('x2', xThreshold)
+    .attr('y1', -8).attr('y2', innerH);
+  g.append('text').attr('class', 'threshold-label')
+    .attr('x', xThreshold + 8).attr('y', -12).attr('text-anchor', 'start')
+    .text('limiar de parque consolidado · 1mi');
+
+  const ordered = [...data].sort((a, b) => (a.hero ? 1 : 0) - (b.hero ? 1 : 0));
+  const bubbleG = g.append('g').attr('class', 'bubbles');
+  const labelG  = g.append('g').attr('class', 'labels');
+
+  const hero = data.find(d => d.hero);
+  const heroPulse = bubbleG.append('g').attr('class', 'pulse-wrap')
+    .attr('transform', `translate(${x(hero.visitors)},${y(hero.ticket)})`)
+    .style('opacity', 0);
+  heroPulse.append('circle').attr('class', 'pulse-ring').attr('r', r(rawSize(hero)));
+  heroPulse.append('circle').attr('class', 'pulse-ring delay').attr('r', r(rawSize(hero)));
+
+  const bubbles = bubbleG.selectAll('circle.bubble')
+    .data(ordered, d => d.id)
+    .enter().append('circle')
+      .attr('class', d => `bubble ${d.hero ? 'hero' : 'ref'}`)
+      .attr('data-id', d => d.id)
+      .attr('cx', d => x(d.visitors))
+      .attr('cy', d => y(d.ticket))
+      .attr('r', 0);
+
+  const labelGroups = labelG.selectAll('g.lbl-group')
+    .data(data, d => d.id)
+    .enter().append('g')
+      .attr('class', d => `lbl-group ${d.hero ? 'hero' : ''}`)
+      .attr('data-id', d => d.id)
+      .style('opacity', 0);
+
+  labelGroups.each(function(d) {
+    const sel = d3.select(this);
+    const cx = x(d.visitors), cy = y(d.ticket), rad = r(rawSize(d));
+    const pad = 10;
+    const tx = d.anchor === 'right' ? cx + rad + pad : cx - rad - pad;
+    const anchor = d.anchor === 'right' ? 'start' : 'end';
+    const visLabel = d.visitors >= 1_000_000
+      ? `${(d.visitors/1_000_000).toString().replace('.0','')} mi`
+      : `${d.visitors/1000}k`;
+    const dataLine = `${visLabel} · R$ ${d.ticket}`;
+
+    if (d.hero) {
+      const ly = cy - rad - pad - 4;
+      const lx = cx + rad * 0.55;
+      sel.append('path').attr('class', 'leader')
+        .attr('d', `M${cx},${cy - rad} L${cx},${ly + 6} L${lx - 4},${ly + 6}`);
+      sel.append('text').attr('class', 'lbl-hero-name')
+        .attr('x', lx).attr('y', ly - 24).attr('text-anchor', 'start')
+        .text(d.name);
+      sel.append('text').attr('class', 'lbl-hero-tag')
+        .attr('x', lx).attr('y', ly - 9).attr('text-anchor', 'start')
+        .text('projetado');
+      sel.append('text').attr('class', 'lbl-hero-data')
+        .attr('x', lx).attr('y', ly + 6).attr('text-anchor', 'start')
+        .text(dataLine);
+    } else {
+      sel.append('text').attr('class', 'lbl-name')
+        .attr('x', tx).attr('y', cy - 2).attr('text-anchor', anchor)
+        .text(d.name);
+      sel.append('text').attr('class', 'lbl-data')
+        .attr('x', tx).attr('y', cy + 13).attr('text-anchor', anchor)
+        .text(dataLine);
+    }
+  });
+
+  // Animação on-scroll
+  const orderByX = [...data].sort((a, b) => x(a.visitors) - x(b.visitors));
+  const baseStep = 120;
+  const heroExtra = 220;
+
+  const animate = () => {
+    orderByX.forEach((d, i) => {
+      const delay = d.hero ? (orderByX.length - 1) * baseStep + heroExtra : i * baseStep;
+      bubbleG.select(`circle.bubble[data-id="${d.id}"]`)
+        .transition().delay(delay).duration(650).ease(d3.easeCubicOut)
+        .attr('r', r(rawSize(d)));
+      labelG.select(`g.lbl-group[data-id="${d.id}"]`)
+        .transition().delay(delay + 200).duration(500)
+        .style('opacity', 1);
+    });
+    if (hero) {
+      const heroDelay = (orderByX.length - 1) * baseStep + heroExtra + 350;
+      heroPulse.transition().delay(heroDelay).duration(500).style('opacity', 1);
+    }
+  };
+
+  const ioBubble = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { animate(); ioBubble.disconnect(); } });
+  }, { threshold: 0.25 });
+  ioBubble.observe(root);
+
+  // Hover dim + tooltip rica
+  const hostRect = () => root.getBoundingClientRect();
+  const fmtRev = v => v >= 1e9
+    ? `R$ ${(v/1e9).toFixed(1).replace('.0','')} bi/ano`
+    : `R$ ${(v/1e6).toFixed(0)} mi/ano`;
+
+  // Expõe método pra simulador reposicionar o bubble Bioparque BC
+  window.updateBioparqueBubble = function(annualVisitors, ticket) {
+    const cx = x(annualVisitors), cy = y(ticket);
+    bubbleG.select(`circle.bubble[data-id="biobc"]`)
+      .transition().duration(700).ease(d3.easeCubicOut)
+      .attr('cx', cx).attr('cy', cy);
+    heroPulse.transition().duration(700).ease(d3.easeCubicOut)
+      .attr('transform', `translate(${cx},${cy})`);
+    const labelGroup = labelG.select(`g.lbl-group[data-id="biobc"]`);
+    labelGroup.selectAll('*').remove();
+    const rad = r(rawSize({ visitors: annualVisitors, ticket }));
+    const ly = cy - rad - 14;
+    const lx = cx + rad * 0.55;
+    labelGroup.append('path').attr('class', 'leader')
+      .attr('d', `M${cx},${cy - rad} L${cx},${ly + 6} L${lx - 4},${ly + 6}`);
+    labelGroup.append('text').attr('class', 'lbl-hero-name')
+      .attr('x', lx).attr('y', ly - 24).attr('text-anchor', 'start').text('Bioparque BC');
+    labelGroup.append('text').attr('class', 'lbl-hero-tag')
+      .attr('x', lx).attr('y', ly - 9).attr('text-anchor', 'start').text('cenário simulado');
+    const visLbl = annualVisitors >= 1_000_000
+      ? `${(annualVisitors/1_000_000).toFixed(1).replace('.0','')} mi`
+      : `${Math.round(annualVisitors/1000)}k`;
+    labelGroup.append('text').attr('class', 'lbl-hero-data')
+      .attr('x', lx).attr('y', ly + 6).attr('text-anchor', 'start').text(`${visLbl} · R$ ${ticket}`);
+  };
+
+  bubbles
+    .on('mouseenter', function(event, d) {
+      root.classList.add('is-hovering');
+      d3.select(this).classed('is-active', true);
+      labelG.select(`g.lbl-group[data-id="${d.id}"]`).classed('is-active', true);
+      const visLabel = d.visitors >= 1_000_000
+        ? `${(d.visitors/1_000_000).toString().replace('.0','')} mi`
+        : `${d.visitors/1000}k`;
+      const annual = d.visitors * d.ticket;
+      tip.innerHTML = `<div class="tt-name">${d.name}${d.hero ? ' · projetado' : ''}</div><div class="tt-row">${visLabel} visitantes · R$ ${d.ticket} ticket</div><div class="tt-rev">≈ ${fmtRev(annual)} (receita-bilhete)</div>`;
+      tip.classList.add('visible');
+    })
+    .on('mousemove', function(event) {
+      const rect = hostRect();
+      tip.style.left = (event.clientX - rect.left) + 'px';
+      tip.style.top  = (event.clientY - rect.top)  + 'px';
+    })
+    .on('mouseleave', function(event, d) {
+      root.classList.remove('is-hovering');
+      d3.select(this).classed('is-active', false);
+      labelG.select(`g.lbl-group[data-id="${d.id}"]`).classed('is-active', false);
+      tip.classList.remove('visible');
+    });
+}
+
+// === PILLARS ===
+document.querySelectorAll('.pillar').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('.pillar').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+  });
+});
+
+// === PERSONAS ===
+const personas = [
+  {
+    name: 'Turista nacional',
+    tagline: 'Família ou casal em alta temporada — vem pelo destino, busca diferenciado pra fazer.',
+    quem: 'Famílias de classe B/A, casais 28–45.',
+    porque: 'Quer experiência diferente do óbvio — natureza com conforto.',
+    ticket: 110, ticketLabel: 'R$ 100–120',
+    freq: 1, freqLabel: '1 visita / ano',
+    canais: [70, 80, 30] // Trade, Pago, Orgânico
+  },
+  {
+    name: 'Turista internacional',
+    tagline: 'Sul-americanos e europeus em pacotes — ticket alto, frequência baixa, alta indicação.',
+    quem: 'Argentinos, paraguaios, europeus em alta temporada.',
+    porque: 'Procura "natureza brasileira" sem ir ao Pantanal.',
+    ticket: 150, ticketLabel: 'R$ 130–180',
+    freq: 1, freqLabel: '1 visita / viagem',
+    canais: [90, 50, 20]
+  },
+  {
+    name: 'Morador BC e região',
+    tagline: 'Recorrente. Compra passe. Sustenta caixa fora da temporada.',
+    quem: 'Residentes BC, Itajaí, Camboriú, Itapema (raio 50km).',
+    porque: 'Lazer regular pra família, escapadinha de fim de semana.',
+    ticket: 70, ticketLabel: 'R$ 60–85',
+    freq: 6, freqLabel: '4–8 visitas / ano',
+    canais: [10, 60, 90]
+  },
+  {
+    name: 'Grupo escolar',
+    tagline: 'Volume previsível. Ticket médio. Grande gerador de mídia espontânea.',
+    quem: 'Escolas SC/PR de educação infantil ao fundamental.',
+    porque: 'Educação ambiental + saída pedagógica obrigatória no calendário.',
+    ticket: 55, ticketLabel: 'R$ 45–65',
+    freq: 1, freqLabel: '1 visita / ano por turma',
+    canais: [80, 20, 60]
+  },
+  {
+    name: 'Corporativo / eventos',
+    tagline: 'Receita de margem alta. Pacotes premium, eventos privados, integrações.',
+    quem: 'Empresas de SC/PR, agências de eventos, grupos de 30–200.',
+    porque: 'Espaço diferenciado pra integração, comemoração, lançamento.',
+    ticket: 280, ticketLabel: 'R$ 200–400',
+    freq: 2, freqLabel: '1–2 eventos / ano',
+    canais: [40, 70, 70]
+  }
+];
+
+function renderPersona(i) {
+  const p = personas[i];
+  const ticketPct = Math.min(100, (p.ticket / 300) * 100);
+  const dotsHtml = Array.from({length:12}, (_, i) => `<div class="persona-vis-dot ${i < p.freq ? 'filled' : ''}"></div>`).join('');
+  const eqHtml = ['Trade', 'Pago', 'Orgânico'].map((label, idx) => `<div class="persona-vis-eq-bar" style="height:${p.canais[idx]}%;" title="${label}: ${p.canais[idx]}%"></div>`).join('');
+  document.getElementById('persona-panel').innerHTML = `
+    <svg class="persona-glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="32" cy="22" r="10"/><path d="M12 60 Q12 40 32 40 Q52 40 52 60" stroke-linecap="round"/></svg>
+    <div class="persona-name">${p.name}</div>
+    <div class="persona-tagline">${p.tagline}</div>
+    <div class="persona-grid">
+      <div class="persona-cell persona-text-cell">
+        <div class="persona-cell-label">Quem é</div>
+        <div class="persona-cell-value">${p.quem}</div>
+      </div>
+      <div class="persona-cell">
+        <div class="persona-cell-label">Ticket médio</div>
+        <div class="persona-vis-bar">
+          <svg viewBox="0 0 100 28" preserveAspectRatio="none">
+            <line x1="0" y1="14" x2="100" y2="14" stroke="rgba(20,22,15,0.10)" stroke-width="1"/>
+            <line x1="0" y1="14" x2="${ticketPct}" y2="14" stroke="var(--accent-people)" stroke-width="3"/>
+            <circle cx="${ticketPct}" cy="14" r="3.5" fill="var(--accent-people)"/>
+          </svg>
+        </div>
+        <div class="persona-cell-value">${p.ticketLabel}</div>
+      </div>
+      <div class="persona-cell">
+        <div class="persona-cell-label">Frequência (12 meses)</div>
+        <div class="persona-vis-dots">${dotsHtml}</div>
+        <div class="persona-cell-value">${p.freqLabel}</div>
+      </div>
+      <div class="persona-cell">
+        <div class="persona-cell-label">Canal dominante</div>
+        <div class="persona-vis-eq">${eqHtml}</div>
+        <div class="persona-cell-value">Trade · Pago · Orgânico</div>
+      </div>
+    </div>
+  `;
+}
+renderPersona(0);
+document.querySelectorAll('.persona-tab').forEach((tab, i) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.persona-tab').forEach(x => x.classList.remove('active'));
+    tab.classList.add('active');
+    renderPersona(i);
+  });
+});
+
+// === STAGE HOVER (roadmap) ===
+document.querySelectorAll('.stage').forEach(s => {
+  s.addEventListener('mouseenter', () => s.classList.add('hover'));
+  s.addEventListener('mouseleave', () => s.classList.remove('hover'));
+});
+
+// === INVEST TOGGLE ===
+const togglePhase3 = document.getElementById('phase3-toggle');
+const totalValue = document.getElementById('total-value');
+const investBarValue = document.getElementById('invest-bar-value');
+const investBarFill = document.getElementById('invest-bar-fill');
+let phase3Active = false;
+togglePhase3.addEventListener('click', () => {
+  phase3Active = !phase3Active;
+  togglePhase3.classList.toggle('active');
+  if (phase3Active) {
+    totalValue.textContent = 'R$ 162.000';
+    investBarValue.textContent = 'R$ 162 mil';
+    investBarFill.style.width = '14.5%';
+  } else {
+    totalValue.textContent = 'R$ 90.000';
+    investBarValue.textContent = 'R$ 90 mil';
+    investBarFill.style.width = '8%';
+  }
+});
+
+// Initial calc
+updateCalc();
+
+// === STICKY SLIDE NAV ===
+(() => {
+  const navItems = document.querySelectorAll('.slide-nav-item');
+  const sectionMap = new Map();
+  navItems.forEach(item => {
+    const id = item.getAttribute('href').slice(1);
+    const sec = document.getElementById(id);
+    if (sec) sectionMap.set(sec, item);
+  });
+  const navObserver = new IntersectionObserver((entries) => {
+    let best = null;
+    entries.forEach(e => {
+      if (e.isIntersecting && (!best || e.intersectionRatio > best.intersectionRatio)) best = e;
+    });
+    if (!best) return;
+    const item = sectionMap.get(best.target);
+    if (!item) return;
+    navItems.forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    document.documentElement.style.setProperty('--nav-accent', item.dataset.accent || '#6B8E6F');
+  }, { threshold: [0.3, 0.55], rootMargin: '-20% 0px -30% 0px' });
+  sectionMap.forEach((_, sec) => navObserver.observe(sec));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  navItems.forEach(item => {
+    item.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const id = item.getAttribute('href').slice(1);
+      const sec = document.getElementById(id);
+      if (sec) sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+})();
+
+// === COUNTER ANIMATIONS ===
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+  function parseTokens(str) {
+    const tokens = []; const re = /-?\d+(?:,\d+)?/g; let m;
+    while ((m = re.exec(str)) !== null) {
+      const raw = m[0];
+      const decimals = raw.includes(',') ? raw.split(',')[1].length : 0;
+      tokens.push({ value: parseFloat(raw.replace(',', '.')), decimals, start: m.index, end: m.index + raw.length });
+    }
+    return tokens;
+  }
+  function formatBRn(num, decimals) {
+    return num.toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+  function rebuild(template, tokens, progress) {
+    let out = ''; let cursor = 0;
+    tokens.forEach(t => {
+      out += template.slice(cursor, t.start);
+      out += formatBRn(t.value * progress, t.decimals);
+      cursor = t.end;
+    });
+    out += template.slice(cursor);
+    return out;
+  }
+  function animateEl(el) {
+    const target = el.dataset.target || el.textContent.trim();
+    const tokens = parseTokens(target);
+    if (!tokens.length) return;
+    const suffix = el.querySelector('.stake-number-suffix');
+    const suffixHTML = suffix ? suffix.outerHTML : '';
+    if (reduce) { el.innerHTML = target + suffixHTML; return; }
+    const duration = 1200; const start = performance.now();
+    el.dataset.counting = 'true';
+    function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      el.innerHTML = rebuild(target, tokens, easeOutCubic(t)) + suffixHTML;
+      if (t < 1) requestAnimationFrame(tick);
+      else { el.innerHTML = target + suffixHTML; el.dataset.counting = 'false'; }
+    }
+    requestAnimationFrame(tick);
+  }
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !e.target.dataset.counted) {
+        e.target.dataset.counted = '1';
+        animateEl(e.target);
+        counterObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.count').forEach(el => {
+    if (!el.dataset.target) el.dataset.target = el.textContent.trim();
+    counterObserver.observe(el);
+  });
+})();
+
+// === ROADMAP PROGRESS ANIMATION ===
+(() => {
+  const bar = document.querySelector('.roadmap-progress');
+  if (!bar) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        requestAnimationFrame(() => bar.classList.add('in'));
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.35 });
+  obs.observe(document.getElementById('roadmap'));
+})();
+
+// === SIMULADOR GLOBAL — propaga estado em todos os slides ===
+(() => {
+  const launcher = document.getElementById('sim-launcher');
+  const panel = document.getElementById('sim-panel');
+  const closeBtn = document.getElementById('sim-close');
+  if (!panel) return;
+
+  const state = { visitorsDay: 280, ticket: 95, passe: 8 };
+  const presets = {
+    conservador: { visitorsDay: 200, ticket: 75, passe: 5 },
+    base:        { visitorsDay: 280, ticket: 95, passe: 8 },
+    otimista:    { visitorsDay: 425, ticket: 115, passe: 12 }
+  };
+  const baseRevMonth = presets.base.visitorsDay * 30 * presets.base.ticket * (1 + presets.base.passe/100 * 0.6);
+
+  // Refs DOM
+  const visEl = document.getElementById('sim-visitors');
+  const tkEl = document.getElementById('sim-ticket');
+  const psEl = document.getElementById('sim-passe');
+  const visLbl = document.getElementById('sim-vis-value');
+  const tkLbl = document.getElementById('sim-ticket-value');
+  const psLbl = document.getElementById('sim-passe-value');
+  const revMonthEl = document.getElementById('sim-rev-month');
+  const revYearEl = document.getElementById('sim-rev-year');
+  const deltaEl = document.getElementById('sim-delta-base');
+
+  // Targets em outros slides
+  const stakeVolume = document.getElementById('stake-volume');
+  const stakeRevenue = document.getElementById('stake-revenue');
+  const investPerspective = document.getElementById('invest-perspective');
+
+  // Helpers de formatação BR
+  const fmtMoney = n => n >= 1e6 ? 'R$ ' + (n/1e6).toFixed(2).replace('.', ',') + ' mi'
+                      : n >= 1e3 ? 'R$ ' + Math.round(n/1e3) + ' mil'
+                      : 'R$ ' + n.toFixed(0);
+  const fmtBR = n => new Intl.NumberFormat('pt-BR').format(Math.round(n));
+
+  function flash(el) {
+    if (!el) return;
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  }
+
+  function recompute() {
+    const visMonth = state.visitorsDay * 30;
+    const baseRev = visMonth * state.ticket;
+    const passeRev = visMonth * (state.passe/100) * state.ticket * 0.6;
+    const revMonth = baseRev + passeRev;
+    const revYear = revMonth * 12;
+    const delta = ((revMonth - baseRevMonth) / baseRevMonth) * 100;
+    const investPct = (90000 / revMonth) * 100;
+    const investRange = `${(90000 / (revMonth * 1.25) * 100).toFixed(0)}% a ${(90000 / (revMonth * 0.6) * 100).toFixed(0)}%`;
+
+    return { visMonth, revMonth, revYear, delta, investPct, investRange };
+  }
+
+  function propagate() {
+    const r = recompute();
+
+    // Painel simulator
+    visLbl.textContent = state.visitorsDay;
+    tkLbl.textContent = 'R$ ' + state.ticket;
+    psLbl.textContent = state.passe + '%';
+    revMonthEl.textContent = fmtMoney(r.revMonth);
+    revYearEl.textContent = fmtMoney(r.revYear);
+    const sign = r.delta > 0 ? '+' : '';
+    deltaEl.textContent = sign + r.delta.toFixed(0) + '%';
+    if (Math.abs(r.delta) < 0.5) {
+      deltaEl.style.color = 'var(--text-on-dark-muted)';
+    } else if (r.delta > 0) {
+      deltaEl.style.color = 'var(--accent)';
+    } else {
+      deltaEl.style.color = 'var(--accent-warning)';
+    }
+
+    // Stakes — volume e receita refletem cenário ATUAL exato
+    if (stakeVolume) {
+      const visK = r.visMonth / 1000;
+      const visStr = visK >= 10 ? Math.round(visK).toString() : visK.toFixed(1).replace('.', ',');
+      stakeVolume.innerHTML = `${visStr}<span class="stake-number-suffix">mil</span>`;
+      flash(stakeVolume);
+    }
+    if (stakeRevenue) {
+      const mi = r.revMonth / 1e6;
+      stakeRevenue.innerHTML = `R$ ${mi.toFixed(2).replace('.', ',')}<span class="stake-number-suffix">mi</span>`;
+      flash(stakeRevenue);
+    }
+
+    // Investimento — perspectiva % muda
+    if (investPerspective) {
+      investPerspective.innerHTML = `<strong>R$ 90.000 = ${r.investRange}</strong> de uma única receita mensal projetada.`;
+      flash(investPerspective);
+    }
+    // Em escala — valor da receita base na barra comparativa
+    const investRev = document.getElementById('invest-rev-value');
+    const investBarFill = document.getElementById('invest-bar-fill');
+    if (investRev) {
+      investRev.textContent = fmtMoney(r.revMonth);
+      flash(investRev);
+    }
+    if (investBarFill) {
+      const ratio = (90000 / r.revMonth) * 100;
+      investBarFill.style.width = ratio.toFixed(1) + '%';
+    }
+
+    // Calculadora do slide 05 — sincroniza inputs (se existirem)
+    const calcVis = document.getElementById('visitors');
+    const calcTk = document.getElementById('ticket');
+    const calcPs = document.getElementById('passe');
+    if (calcVis && calcTk && calcPs) {
+      calcVis.value = state.visitorsDay;
+      calcTk.value = state.ticket;
+      calcPs.value = state.passe;
+      if (typeof updateCalc === 'function') updateCalc();
+    }
+
+    // Bubble chart Bioparque BC reposiciona
+    if (typeof window.updateBioparqueBubble === 'function') {
+      window.updateBioparqueBubble(r.visMonth * 12, state.ticket);
+    }
+  }
+
+  function applyPreset(name) {
+    const p = presets[name]; if (!p) return;
+    Object.assign(state, p);
+    visEl.value = p.visitorsDay;
+    tkEl.value = p.ticket;
+    psEl.value = p.passe;
+    document.querySelectorAll('.sim-preset').forEach(b => b.classList.toggle('active', b.dataset.preset === name));
+    propagate();
+  }
+
+  function customizing() {
+    document.querySelectorAll('.sim-preset').forEach(b => b.classList.remove('active'));
+  }
+
+  // Eventos
+  visEl.addEventListener('input', () => { state.visitorsDay = +visEl.value; customizing(); propagate(); });
+  tkEl.addEventListener('input', () => { state.ticket = +tkEl.value; customizing(); propagate(); });
+  psEl.addEventListener('input', () => { state.passe = +psEl.value; customizing(); propagate(); });
+  document.querySelectorAll('.sim-preset').forEach(b => {
+    b.addEventListener('click', () => applyPreset(b.dataset.preset));
+  });
+
+  launcher.addEventListener('click', () => {
+    panel.classList.add('is-open');
+    panel.setAttribute('aria-hidden', 'false');
+    launcher.classList.add('is-open');
+  });
+  closeBtn.addEventListener('click', () => {
+    panel.classList.remove('is-open');
+    panel.setAttribute('aria-hidden', 'true');
+    launcher.classList.remove('is-open');
+  });
+
+  // Init
+  propagate();
+})();
+
+// === PILLAR ↔ DONUT HOVER BI-DIRECIONAL ===
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const pillars = document.querySelectorAll('.pillar');
+    function clearHighlight() {
+      pillars.forEach(p => { p.classList.remove('highlight'); p.classList.remove('dimmed'); });
+    }
+    pillars.forEach((p, i) => {
+      p.addEventListener('mouseenter', () => {
+        pillars.forEach((x, idx) => {
+          if (idx === i) x.classList.add('highlight');
+          else x.classList.add('dimmed');
+        });
+      });
+      p.addEventListener('mouseleave', clearHighlight);
+    });
+    if (window.donutChart) {
+      try {
+        window.donutChart.updateOptions({
+          chart: {
+            events: {
+              dataPointMouseEnter: (event, ctx, config) => {
+                const idx = config.dataPointIndex;
+                if (idx == null || idx < 0) return;
+                pillars.forEach((p, i2) => {
+                  if (i2 === idx) p.classList.add('highlight');
+                  else p.classList.add('dimmed');
+                });
+              },
+              dataPointMouseLeave: () => clearHighlight()
+            }
+          }
+        }, false, false);
+      } catch(_) {}
+    }
+  }, 200);
+});
+</script>
+</body>
+</html>
